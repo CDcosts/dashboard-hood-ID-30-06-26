@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Hood (Maravilla 54) — Interior Budget</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sand:#f5f0e8;--sand-dark:#ede6d6;--stone:#c8baa8;--terra:#8b6f5e;
+  --ink:#1a1714;--ink-soft:#3d3530;--moss:#5a6b52;
+  --gold:#b89050;--gold-light:#d4a84b;--warn:#c17f3a;--cream:#faf7f2;
+  --border:rgba(139,111,94,0.15);--border-s:rgba(139,111,94,0.3);
+  --disc:#2d6e4e;--purch:#1a5276;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--sand);color:var(--ink);min-height:100vh;font-size:13px;overflow-x:hidden}
+.hdr{background:var(--ink);color:var(--cream);padding:14px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--gold);gap:16px}
+.hdr-center h1{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;letter-spacing:.1em;text-align:center}
+.hdr-center h1 span{color:var(--gold);font-weight:500}
+.hdr-center p{font-family:'DM Mono',monospace;font-size:8.5px;letter-spacing:.14em;color:var(--stone);text-transform:uppercase;text-align:center;margin-top:3px}
+.hdr-right{text-align:right;font-family:'DM Mono',monospace}
+.hdr-right .tv{font-size:18px;font-weight:500;color:var(--gold-light)}
+.hdr-right .ts{font-size:9px;color:var(--stone)}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--border-s);border-bottom:1px solid var(--border-s)}
+.kpi{background:var(--cream);padding:10px 16px}
+.kl{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:var(--terra);margin-bottom:4px}
+.kv{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--ink)}
+.kv.gold{color:var(--gold)}
+.kv.warn{color:var(--warn)}
+.kv.disc{color:var(--disc)}
+.ks{font-size:10px;color:var(--stone);margin-top:1px}
+.layout{display:flex;height:calc(100vh - 148px)}
+.sidebar{width:240px;flex-shrink:0;background:var(--cream);border-right:1px solid var(--border-s);overflow-y:auto;display:flex;flex-direction:column}
+.sb-hdr{padding:10px 12px;border-bottom:1px solid var(--border-s);position:sticky;top:0;background:var(--cream);z-index:2}
+.sb-hdr h3{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);margin-bottom:6px}
+.sb-search{width:100%;border:1px solid var(--border-s);background:var(--sand);padding:5px 8px;font-family:'DM Sans',sans-serif;font-size:11px;color:var(--ink);border-radius:2px;outline:none}
+.sb-search:focus{border-color:var(--terra)}
+.area-all{padding:10px 12px;border-bottom:2px solid var(--border-s);cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:var(--sand-dark);transition:background .12s}
+.area-all.active,.area-item.active{background:var(--ink)}
+.area-all.active .an,.area-all.active .at,.area-item.active .an,.area-item.active .at{color:var(--cream)}
+.area-all.active .ac,.area-item.active .ac{color:var(--stone)}
+.area-all.active .atot,.area-item.active .atot{color:var(--gold)}
+.area-item{padding:8px 12px;border-bottom:1px solid var(--border);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:6px;transition:background .12s}
+.area-item:hover,.area-all:hover{background:var(--sand)}
+.area-item.active:hover,.area-all.active:hover{background:#2a2420}
+.an{font-size:11px;font-weight:500;color:var(--ink-soft);line-height:1.3}
+.ac{font-family:'DM Mono',monospace;font-size:9px;color:var(--stone);margin-top:1px}
+.atot{font-family:'Cormorant Garamond',serif;font-size:13px;color:var(--gold);white-space:nowrap}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.toolbar{background:var(--cream);border-bottom:1px solid var(--border-s);padding:8px 16px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex-shrink:0}
+.vl{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:var(--stone)}
+.btn{padding:4px 12px;border:1px solid var(--border-s);background:transparent;border-radius:2px;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;color:var(--ink-soft);cursor:pointer;transition:all .15s}
+.btn:hover{background:var(--sand);border-color:var(--terra)}
+.btn.active{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.sep{width:1px;height:18px;background:var(--border-s);margin:0 2px}
+.srch-wrap{position:relative}
+.srch-wrap svg{position:absolute;left:7px;top:50%;transform:translateY(-50%);opacity:.35}
+.srch{border:1px solid var(--border-s);background:var(--sand);padding:4px 7px 4px 22px;font-family:'DM Sans',sans-serif;font-size:11px;color:var(--ink);border-radius:2px;outline:none;width:160px}
+.srch:focus{border-color:var(--terra);background:white}
+select.sel{border:1px solid var(--border-s);background:var(--sand);padding:4px 6px;font-family:'DM Sans',sans-serif;font-size:11px;color:var(--ink);border-radius:2px;outline:none;cursor:pointer}
+.rc{font-family:'DM Mono',monospace;font-size:9px;color:var(--stone);margin-left:auto}
+.area-banner{display:none;padding:7px 16px;background:var(--ink);border-bottom:2px solid var(--gold);align-items:center;justify-content:space-between;flex-shrink:0}
+.area-banner.show{display:flex}
+.ab-name{font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--gold-light);font-weight:500}
+.ab-label{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:var(--stone);margin-right:8px}
+.ab-stats{font-family:'DM Mono',monospace;font-size:9px;color:var(--stone);margin-left:10px}
+.ab-clear{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:var(--stone);padding:3px 10px;cursor:pointer;font-family:'DM Mono',monospace;font-size:8.5px;letter-spacing:.07em;border-radius:1px;transition:all .15s}
+.ab-clear:hover{background:rgba(255,255,255,.15);color:var(--cream)}
+.content{flex:1;overflow-y:auto}
+table{width:100%;border-collapse:collapse}
+thead th{background:var(--ink);color:var(--stone);font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.1em;text-transform:uppercase;padding:8px 10px;text-align:left;white-space:nowrap;cursor:pointer;user-select:none;position:sticky;top:0;z-index:1}
+thead th:hover{color:var(--gold)}
+tbody tr{border-bottom:1px solid var(--border);cursor:pointer;transition:background .12s}
+tbody tr:hover{background:rgba(139,111,94,0.07)}
+tbody td{padding:0;vertical-align:middle}
+.img-cell{width:62px;padding:3px}
+.img-th{width:58px;height:43px;object-fit:cover;display:block;border-radius:1px;background:var(--sand-dark)}
+.no-img{width:58px;height:43px;display:flex;align-items:center;justify-content:center;background:var(--sand-dark);border-radius:1px;font-size:14px;color:var(--stone)}
+td.tn{padding:7px 10px;font-weight:500;max-width:220px}
+td.tn small{display:block;font-size:10px;font-weight:400;color:var(--terra);margin-top:1px;font-family:'DM Mono',monospace;letter-spacing:.03em}
+td.tp{padding:7px 10px;white-space:nowrap}
+.badge{display:inline-block;padding:2px 5px;border-radius:1px;font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.06em;font-weight:500}
+.bN{background:rgba(90,107,82,.12);color:var(--moss)}
+.bP{background:rgba(193,127,58,.15);color:var(--warn)}
+.bA{background:rgba(139,111,94,.15);color:var(--terra)}
+.db{display:inline-block;padding:1px 5px;border-radius:1px;font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.05em;font-weight:600;background:rgba(45,110,78,.12);color:var(--disc);margin-left:4px}
+.num{font-family:'DM Mono',monospace;font-size:11px}
+.ng{color:var(--gold)}
+@keyframes rf{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+.rf{animation:rf .15s ease forwards}
+.cr-wrap{display:flex;align-items:center;justify-content:center;padding:4px 6px}
+.cr-sel{border:1px solid var(--border-s);border-radius:2px;padding:3px 5px;font-family:'DM Mono',monospace;font-size:8.5px;letter-spacing:.05em;cursor:pointer;outline:none;background:var(--sand);color:var(--ink-soft);width:100%;max-width:108px;transition:all .15s}
+.cr-sel:focus{border-color:var(--terra)}
+.cr-approved{background:#eaf3ea;border-color:#7ab87a;color:#2a6e2a}
+.cr-alternative{background:#fef3e2;border-color:#d4a84b;color:#8a6010}
+.cr-denied{background:#fdecea;border-color:#e07070;color:#8a2020}
+.rev-bar{display:none;padding:6px 16px;background:#f7f4ef;border-bottom:1px solid var(--border-s);align-items:center;gap:14px;flex-shrink:0;flex-wrap:wrap}
+.rev-bar.show{display:flex}
+.rb-label{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:var(--stone)}
+.rb-pill{display:flex;align-items:center;gap:4px;padding:2px 9px;border-radius:10px;font-family:'DM Mono',monospace;font-size:9px;font-weight:500}
+.rb-app{background:#eaf3ea;color:#2a6e2a}
+.rb-alt{background:#fef3e2;color:#8a6010}
+.rb-den{background:#fdecea;color:#8a2020}
+.rb-export{margin-left:auto;background:var(--ink);color:var(--cream);border:none;padding:5px 14px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.08em;cursor:pointer;border-radius:2px;transition:all .15s}
+.rb-export:hover{background:var(--gold);color:var(--ink)}
+.rb-reset{background:transparent;color:var(--stone);border:1px solid var(--border-s);padding:5px 10px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.05em;cursor:pointer;border-radius:2px;transition:all .15s}
+.rb-reset:hover{border-color:var(--terra);color:var(--terra)}
+.lb{position:fixed;inset:0;background:rgba(26,23,20,.93);z-index:1000;display:none;align-items:center;justify-content:center}
+.lb.open{display:flex}
+.lb-box{background:var(--ink);color:var(--cream);width:92vw;max-width:800px;max-height:92vh;overflow-y:auto;border-radius:2px;display:grid;grid-template-columns:290px 1fr;position:relative}
+.lb-img{background:#0d0b08;display:flex;align-items:center;justify-content:center;min-height:240px;overflow:hidden}
+.lb-img img{width:100%;height:100%;object-fit:cover;max-height:460px}
+.lb-img-none{display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--stone);font-size:11px;min-height:240px;padding:20px;text-align:center;gap:8px}
+.lb-img-none span{font-size:28px}
+.lb-body{padding:20px}
+.lb-close{position:absolute;top:9px;right:10px;background:rgba(255,255,255,.08);border:none;color:var(--stone);font-size:14px;width:26px;height:26px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10;transition:all .15s}
+.lb-close:hover{background:rgba(255,255,255,.18);color:var(--cream)}
+.lb-id{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.14em;color:var(--stone);text-transform:uppercase;margin-bottom:3px}
+.lb-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;color:var(--cream);margin-bottom:2px;line-height:1.2}
+.lb-brand{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;color:var(--terra);text-transform:uppercase;margin-bottom:2px}
+.lb-area{font-size:11px;color:var(--stone);margin-bottom:9px}
+.lb-badges{display:flex;gap:5px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.lb-type{display:inline-block;padding:2px 7px;border-radius:1px;font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.1em;font-weight:500}
+.ltN{background:rgba(90,107,82,.2);color:#8aab80}
+.ltP{background:rgba(193,127,58,.2);color:var(--gold-light)}
+.ltA{background:rgba(139,111,94,.2);color:var(--stone)}
+.lb-disc-tag{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:1px;background:rgba(45,110,78,.2);color:#6abf94;font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.07em;font-weight:600}
+.lb-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-bottom:13px}
+.lb-f label{display:block;font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--stone);margin-bottom:2px}
+.lb-f span{font-size:13px;color:var(--cream)}
+.lb-f span.big{font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--gold-light)}
+.lb-div{height:1px;background:rgba(255,255,255,.07);margin:12px 0}
+.lb-bks{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:12px}
+.lb-bk{background:rgba(255,255,255,.04);padding:7px 8px;border-radius:1px}
+.lb-bk label{display:block;font-family:'DM Mono',monospace;font-size:7.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--stone);margin-bottom:2px}
+.lb-bk span{font-family:'DM Mono',monospace;font-size:11px;color:var(--cream)}
+.lb-disc-box{background:rgba(45,110,78,.12);border:1px solid rgba(45,110,78,.25);border-radius:1px;padding:7px 9px;margin-bottom:11px;display:flex;align-items:center;justify-content:space-between}
+.lb-disc-box-l{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.07em;text-transform:uppercase;color:#6abf94}
+.lb-disc-box-v{font-family:'Cormorant Garamond',serif;font-size:16px;color:#6abf94}
+.lb-comments{font-size:11px;color:var(--stone);line-height:1.6;font-style:italic}
+.lb-nav{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.07)}
+.lb-nav button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);color:var(--stone);padding:4px 10px;cursor:pointer;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.06em;border-radius:1px;transition:all .15s}
+.lb-nav button:hover{background:rgba(255,255,255,.12);color:var(--cream)}
+.lb-nav .lb-pos{font-family:'DM Mono',monospace;font-size:9px;color:var(--stone)}
+.lb-review{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:2px;padding:10px 12px;margin:12px 0;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lb-review label{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:var(--stone)}
+.lb-review select{flex:1;max-width:180px;border:1px solid rgba(255,255,255,.15);border-radius:2px;padding:5px 8px;font-family:'DM Sans',sans-serif;font-size:12px;cursor:pointer;outline:none;background:#2a2520;color:var(--cream);transition:all .15s}
+.lb-review select.cr-approved{background:#1a3a1a;border-color:#5a9a5a;color:#8aca8a}
+.lb-review select.cr-alternative{background:#3a2a10;border-color:#c09030;color:#d4b468}
+.lb-review select.cr-denied{background:#3a1010;border-color:#b04040;color:#e09090}
+.empty{padding:40px;text-align:center;color:var(--stone);font-size:13px}
+.prio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;padding:16px}
+.pc{background:var(--cream);border:1px solid var(--border-s);border-radius:2px;overflow:hidden;cursor:pointer;transition:all .15s}
+.pc:hover{transform:translateY(-1px);box-shadow:0 6px 30px rgba(26,23,20,.12)}
+.pc-img{width:100%;height:140px;overflow:hidden;background:var(--sand-dark)}
+.pc-img img{width:100%;height:100%;object-fit:cover}
+.pc-img-none{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--stone)}
+.pc-body{padding:10px 12px}
+.pc-area{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);margin-bottom:2px}
+.pc-name{font-family:'Cormorant Garamond',serif;font-size:14px;color:var(--ink);margin-bottom:2px;line-height:1.3}
+.pc-brand{font-size:10px;color:var(--stone);margin-bottom:7px}
+.pc-foot{display:flex;justify-content:space-between;align-items:center;padding-top:7px;border-top:1px solid var(--border)}
+.pc-lead{font-family:'DM Mono',monospace;font-size:10px;color:var(--warn)}
+.pc-price{font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--gold)}
+.sb-footer{border-top:2px solid var(--border-s);padding:10px 12px 12px;background:var(--sand-dark);margin-top:auto}
+.sf-row{display:flex;justify-content:space-between;align-items:baseline;padding:3px 0}
+.sf-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.05em;color:var(--stone)}
+.sf-val{font-family:'DM Mono',monospace;font-size:10px;color:var(--ink-soft)}
+.sf-total{border-top:1px solid var(--border-s);margin-top:3px;padding-top:6px}
+.sf-total .sf-lbl{color:var(--terra)}
+.sf-total .sf-val{font-family:'Cormorant Garamond',serif;font-size:14px;color:var(--gold)}
+.sf-cont{display:flex;justify-content:space-between;align-items:baseline;padding:5px 8px;margin-top:6px;background:rgba(139,111,94,.08);border:1px solid var(--border-s);border-radius:1px}
+.sf-cont .sf-lbl{font-size:8.5px;color:var(--terra)}
+.sf-cont-val{font-family:'DM Mono',monospace;font-size:10px;color:var(--warn)}
+.sf-grand{border-top:2px solid var(--border-s);margin-top:6px;padding-top:7px}
+.sf-grand .sf-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.06em;color:var(--ink);font-weight:600}
+.sf-grand .sf-val{font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--gold);font-weight:500}
+
+/* Value Engineering */
+.ve-tag{display:inline-block;padding:1px 5px;border-radius:1px;font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.05em;font-weight:600;background:rgba(26,82,118,.12);color:var(--purch);margin-left:4px;cursor:help}
+.ve-tag.applied{background:rgba(45,110,78,.18);color:var(--disc)}
+.kpi.ve-kpi{cursor:pointer;transition:background .15s}
+.kpi.ve-kpi:hover{background:#f5efe5}
+.kpis{grid-template-columns:repeat(7,1fr)}
+.lb-ve{background:rgba(26,82,118,.08);border:1px solid rgba(26,82,118,.25);border-radius:2px;padding:12px;margin:10px 0 6px}
+.lb-ve.applied{background:rgba(45,110,78,.1);border-color:rgba(45,110,78,.3)}
+.lb-ve-hdr{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:#6db4d8;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+.lb-ve.applied .lb-ve-hdr{color:#6abf94}
+.lb-ve-grid{display:grid;grid-template-columns:80px 1fr;gap:10px;align-items:start}
+.lb-ve-img{width:80px;height:80px;object-fit:cover;border-radius:1px;background:#0d0b08;display:block}
+.lb-ve-img-none{width:80px;height:80px;display:flex;align-items:center;justify-content:center;background:#0d0b08;border-radius:1px;font-size:18px;color:var(--stone)}
+.lb-ve-info .ven{font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--cream);line-height:1.2;margin-bottom:1px}
+.lb-ve-info .veb{font-family:'DM Mono',monospace;font-size:8.5px;color:var(--terra);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.lb-ve-info .vep{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.lb-ve-info .vep-now{font-family:'DM Mono',monospace;font-size:12px;color:var(--gold-light)}
+.lb-ve-info .vep-was{font-family:'DM Mono',monospace;font-size:10px;color:var(--stone);text-decoration:line-through}
+.lb-ve-info .vep-save{font-family:'DM Mono',monospace;font-size:10px;color:#6abf94;font-weight:500}
+.lb-ve-btn{margin-top:4px;background:#1a5276;border:none;color:#cfe4f0;padding:5px 12px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.08em;cursor:pointer;border-radius:2px;transition:all .15s}
+.lb-ve-btn:hover{background:#246d96;color:#fff}
+.lb-ve.applied .lb-ve-btn{background:transparent;border:1px solid rgba(255,255,255,.2);color:var(--stone)}
+.lb-ve.applied .lb-ve-btn:hover{background:rgba(255,255,255,.1);color:var(--cream)}
+.ve-banner{display:none;padding:6px 16px;background:rgba(26,82,118,.06);border-bottom:1px solid rgba(26,82,118,.2);align-items:center;gap:10px;flex-shrink:0}
+.ve-banner.show{display:flex}
+.ve-banner-l{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:var(--purch)}
+.ve-banner-v{font-family:'Cormorant Garamond',serif;font-size:14px;color:var(--disc);font-weight:500}
+.ve-banner-d{font-family:'DM Mono',monospace;font-size:9px;color:var(--stone)}
+.ve-row-applied td.tn::after{content:' · VE APPLIED';font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--disc);font-weight:600}
+
+/* VE badge en columna TYPE */
+.badge-stack{display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.badge.ve-badge{background:rgba(26,82,118,.12);color:var(--purch)}
+.badge.ve-badge.applied{background:rgba(45,110,78,.18);color:var(--disc)}
+
+/* Vista Value Engineering — cards comparativos */
+.ve-view-hdr{padding:16px 20px 4px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--terra);display:flex;align-items:baseline;gap:10px;justify-content:space-between}
+.ve-view-hdr-r{display:flex;gap:14px;align-items:baseline}
+.ve-view-hdr-stat{font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--cream);letter-spacing:0;text-transform:none}
+.ve-view-hdr-stat.savings{color:var(--disc);font-variant-numeric:lining-nums}
+.ve-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px;padding:14px 16px 20px}
+.ve-card{background:var(--ink-soft);border:1px solid rgba(255,255,255,.06);border-radius:3px;overflow:hidden;display:flex;flex-direction:column}
+.ve-card.applied{border-color:rgba(45,110,78,.4);background:rgba(45,110,78,.06)}
+.ve-card-top{padding:10px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.05)}
+.ve-card-id{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;color:var(--stone)}
+.ve-card-area{font-family:'DM Mono',monospace;font-size:8.5px;letter-spacing:.1em;color:var(--terra);text-transform:uppercase}
+.ve-card-status{font-family:'DM Mono',monospace;font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;padding:2px 7px;border-radius:1px;background:rgba(26,82,118,.18);color:#6db4d8}
+.ve-card.applied .ve-card-status{background:rgba(45,110,78,.22);color:#6abf94}
+.ve-card-body{display:grid;grid-template-columns:1fr auto 1fr;gap:0;align-items:stretch}
+.ve-side{padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.ve-side.orig{background:rgba(0,0,0,.12)}
+.ve-side.repl{background:rgba(26,82,118,.05)}
+.ve-card.applied .ve-side.repl{background:rgba(45,110,78,.1)}
+.ve-side-lbl{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:var(--stone)}
+.ve-side.orig .ve-side-lbl{color:var(--terra)}
+.ve-side.repl .ve-side-lbl{color:var(--purch)}
+.ve-card.applied .ve-side.repl .ve-side-lbl{color:var(--disc)}
+.ve-side-img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#0d0b08;border-radius:1px;display:block}
+.ve-side-img-none{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:#0d0b08;border-radius:1px;color:var(--stone);font-size:22px}
+.ve-side-name{font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--cream);line-height:1.2;margin-top:4px}
+.ve-card.applied .ve-side.orig .ve-side-name{color:var(--stone);text-decoration:line-through}
+.ve-side-brand{font-family:'DM Mono',monospace;font-size:8.5px;color:var(--terra);letter-spacing:.06em;text-transform:uppercase}
+.ve-side-price{font-family:'DM Mono',monospace;font-size:11px;color:var(--gold-light);margin-top:auto;padding-top:4px}
+.ve-card.applied .ve-side.orig .ve-side-price{color:var(--stone);text-decoration:line-through}
+.ve-arrow{display:flex;align-items:center;justify-content:center;padding:0 10px;font-size:18px;color:var(--terra);background:rgba(0,0,0,.06)}
+.ve-card.applied .ve-arrow{color:var(--disc)}
+.ve-card-foot{padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid rgba(255,255,255,.05);flex-wrap:wrap}
+.ve-card-save{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.08em;color:var(--stone)}
+.ve-card-save b{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:500;color:var(--disc);font-variant-numeric:lining-nums;margin-left:4px}
+.ve-card-btn{background:var(--purch);border:none;color:#cfe4f0;padding:6px 14px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;cursor:pointer;border-radius:2px;transition:all .15s;text-transform:uppercase}
+.ve-card-btn:hover{background:#246d96;color:#fff}
+.ve-card.applied .ve-card-btn{background:transparent;border:1px solid rgba(255,255,255,.2);color:var(--stone)}
+.ve-card.applied .ve-card-btn:hover{background:rgba(255,255,255,.1);color:var(--cream)}
+.ve-card-view{background:transparent;border:1px solid rgba(255,255,255,.15);color:var(--stone);padding:6px 10px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;cursor:pointer;border-radius:2px;transition:all .15s}
+.ve-card-view:hover{border-color:var(--gold);color:var(--gold-light)}
+@media(max-width:600px){.ve-card-body{grid-template-columns:1fr}.ve-arrow{padding:6px 0}}
+
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCABhANwDASIAAhEBAxEB/8QAGwABAAIDAQEAAAAAAAAAAAAAAAQGAwUHAgH/xAA7EAABAwMCBAMFBgUDBQAAAAABAgMEAAURBhITITFBB1FhFBUicYEyM0JSkaEjU2KxwRYXgnKUosLT/8QAFAEBAAAAAAAAAAAAAAAAAAAAAP/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/AO/0pSgUpSgUpSgUpSgUpSgV8UoJSVKICQMkntX2tbw/eshfFGYTK9qWz0dWDzJ80g8gPME+VB7F0S9ziR35Kf5iAEoPyUogH6Zr6Z77Y3O26SlPco2rx9Ac/oDUtTraErUVpAbGV/08s8/pXlEllxC1pcTtR9onkByCv7EGg+RpTEtrisOJWnODjsfIjsfQ1mqBMiKCzMhgJlpHMdA8kfhV/g9j6ZBlR30So7b7ZJQ4kKGev19aDLSlKBSlKBSlKBSlKBSlKBSlKBSlKBSlKBSlKBSlKBSlKDG+4Wo7jgGSlJV+gqJGCY1kZGFEJZTnYkqJJHXA5nmanKSFJKSMgjBFQbYrML2Rz7yN/AWPPA5H6pwfrQaRlxaYa0KjTN5SkY9mc5/wNv5fzcq8PLcU0+lMaYdzbgA9lc5ksISO3mCPpU1xt5txSNhO04ymI6R+vE515w9/LX/2Tv8A9KDY2t0uKmfA8nL5UniNKRkEDGNwHkayW4bDLaBG1Ehe303YV/dRr1G2xYBdeUlCQkuLVtKQB6gkkcvWvNsQv2TjOJKHH1qdKVdU5PIH1AwPpQTaUpQKUpQKUpQKUpQKUpQKUpQKUpQKUpQKUpQKUpQKUpQKhyojheEqItKJITtIX9lxP5Vf4PbJ6gkVMpQa9N0aR8Mxl2KvvxE5T9Fjl/Y+lejd4XRpwvq7JYQXD+wqdSg1vAkXFxC5bfBioO5MfIKlkdCvHLA67Rn1PatlSlApSlApSlApSlApSlApSlApSlBgkOSUFPAYbcB67ndmP2NV/SerXNXWr3jEt3BYD62FB18bgUnBOAP81Z65j4QvmN4aTH0gFTcyWsA+YVmguadRNy7xJtlrjqmPRCEynQoIZZURnYVc8rxzwAcd8V5Opmol7j2m6Rlwn5eRFdKgtl9Q5lAWMYXjntUBntmtD4PNg+G1vmKVufmuPSn1k5KlqcVkn15Co/jP/C0KiYg4kQ58Z9hQ6hYWBy+hNBYX9UhOsv8ATMeEt2UIQml1TgQ3s3bcdznPpXt3VDcC+wrTdYrkR2eVJiPBQW06sDJRuGClWOgI59jVWXI4PjypxTTqs6eHwtoKiP43pXuS814gawtXu4lMHTk5T01byShZfCcIbSg/F1ySogDlyzQWNeqQrWTumY0JTkpqGmYp1bgQjYVbcDkTnPpXteqGoeoIdmukVyI/O3eyO7gtp5SRkoChzCsc8EDPY1Vm3xH8eZ6i26vNhbGG0FR+99K9uOteIOs7VItxKbdpyW4uUt0FDipG3CWwg/EAOpJAB6DNBYhqovazl6ajQSuRGiIlKdW6EoKVHGByJzW6ZdlFR9oYaaQBncl7d/6iufxFvN+O15LDKXVe5WMgr24G/wCRq/I48lDjUqMlttSSPhd3ZzyPYUEG2Xx29RBOgQSYLnNh550ILyfzhOCQk9RnBI54rasOLcaCnGVNL7pJB/cVzGNL1h4bQ0W9+znUGnoo2sSoZxJZaHRK0fiwO4/Wr7p3UVt1TZ2rpa3i7HcJT8SdqkKHVKh2IoNrSqxrm43GyWVq9QXFcKBIQ9NZCQeNGzhwcxyIB3ZH5a3KZZlTY6YrgUxwuMtaeYUlQ+AD58z9PWgmLWhptTjikpQkEqUo4AA7mtJbNSe/mzJtEJx+DkpRLdUGm3sciUDBUpOfxYAPbNaHxhlvRPDK68BZQp7hsKUDjCVrSlX7ZH1q422I1AtkWGwkJZYZQ2gDoEgACgyRnHnGyX2OCsHGN4UD6g1rbvqSBZblaIEtZD10kGOyB2ISTk+mdqfmoVuK5zr+zv37R90u0UH22G4mVb1DqAwScj/q+M+o20HRq0+ntRRNSRpb8VKkiLMehuBRH2m1Yzy7EYI+dfbJfWL1pWHe2iOFIjB/A/CcZI+hBH0qhaISdM+JV2sSxsj3eI1dIwP8zGHQPrk/Sgvl11FFtN6s1reSpT91eW01gjCdiCok+nID5mo951Qi1ais9kRDcflXQOlpW8JQnhgE7j16eQNUrX6tmqdLX0j4I19bhJV/QU4V/wCW4f8AGp+sHUs+LGhXF7tqUzM7UlR+7HYc6Cy3TVKLDIiC8Q1x4sp5LCJbaw42hxX2QvoU588EeZFS7vqCLapMSFsck3CYSI8RkArXj7SjnASkd1E4+Z5VW9dwZOr4EKw2+NILbsxp2VKcaU22y0hW481AblHkABn1xUbTyzP8adWPvZKoMSNFYz+FChvVj5mgst11C/Yoft9zty0wUDL70ZzilhP5lJwDtHcpzjrjFSbjf4kGDEkN7pZnOJahtxyCX1KBUMEnGNoKiScAAmp01huTBkMOpCm3GlIWD3BBBrkmjbPdNReEVgdtk1Ma62iW45BdeBUhW1S0bFf0lKiKDqqJE7CC7BSArG4NvhRT+oFTa51C8SZtruDFt1tYXbM88sNtzW1cSI4o9Pi/D9c+uK6LQK5/4SWyXB0O7FuMN6O4qbIJafbKCUqVyOD2IroFKCi6LiytFRX9OXBh9UFh9xy3zW2yttbK1bghW0EoWkk9eR7GvWprbJ1tcbbbG47rVkiyUS5sl5BRxyjmhptJ5nJ5lWMADkSavFKCiJgTP971zzEe9jNiDXtHDPD38XO3d0zjniouorbO0vr6Hqyzw5EmHcNsS8RozZWrH4HgkdSO/wAvWui0oKJFgSx42zp6orwhqsbbSZBbPDK+LnaFdM47VEvltnaV8Q4up7TDkSbfdMRbvHjNlZSfwP7R5dz8/OujUoOfRmX4XjRdri/GkJhO2llpEjgqKFLC8lIIGM4q7N3Fh5WxriKXgkJ4ak5x6kAVLpQa9d4jttlTjUpCwPu/ZnFK+QABz9K1OjrS7A98zXIphpudwVLbjHG5tJQlOVAcgpRSVEdt2Ouas1KDFJjtS4rsZ9AWy6gtrQeikkYI/Q1WfDeFJg6EtzE1p9uSgLQpMgELCUrUlAOefJCUgelWulBptV6fa1Tpe4WV5ZbTKa2pcAzsUDlKvoQDUPTt2mxrUxB1BDejXGM2lp1xKFOMv4GN6FpBGDjODgjPSrLSg1kqaqXCcbhJfDjig0FlpSdu7kVDIHQZPzx519TYrahhLKYw4aU7QjerGMYx18q2VKDmmi4FysNo1Rpd2HK4EOQ57udLatrrLuSAk9DtJOcdM1K8RbZPj3LTWpbNBelzLXL4TjDCSVLYcG1Q+Q/bOa6DSg514l2Sa54dR2oMd6XNhS48nYwgrWtYXlagBz/Eo1J1HCmSvE/RU1mI+uMymWXnUtkpa3NjG49s+tXylAqkSrVN0/4iPaljRXZduucZEechhO5xlxB+B0JHNScciBkjrg1d6UFbv91lyrO/DsEV6TcZKC00tTam2mSoY3rUoDAT1wMk4wBWXT1pZ0dpe22dpDz7UZsIW62jcSrqpRA58yT0zit/SgqOs0J1JpmZYocN6TInI4SFLZUltkk/eKUoADb1wOZIwBVrZb4TDbe4q2JCdx6nA617pQKUpQKUpQKUpQKxSpLMOK9JfWEMsoK1qPZIGSay1Au1rTd4qIrrq0Ry4lbqUEguJTzCdwOR8QScjyx3oI8a+JkacduvsrjS2mnFOxnCAttaAdyDjvkYrzAvTr08w5jEdpz2f2gKYkcVITkA7spSUnmMcsHB8jXxGnW2WLpHZlPBme2QoOrU4UuFJQV7lHJyNvL+n1rLb7GzbZctxgoDEsBTzPCAy7jBXn1HUefPlk5CKNQShERcnLbttasK4vGy6ls9HC3twE98bsgds8q2jU0O3KTD4eCwhte/P2t+7lj02/vVek6QlPpjsC6JTGjjhJPA/irYyMsLVuwpBAAzgK5dc5J28y2TVT3JlvnNxlvNBp0OMcQfCSUqT8Qwobj1yDy5cqD7HvIfatK+AU+8UbwN33fwb/Ln5ViduV1ReEwEwIagtCnUuGWofAlSRzHD6/EOWfrWduzts+60tOqDdvSUoChkqGzZzP71nVCCrq1O4nNDC2dmOu5STnP/AB/eggSrzIbvDlvjswipDba8yJZaKisqACUhBz9n96kTLjJRORBhREyJBb4rhcd4bbackDKsEkkg4AHY5x3jy7NIcvDlwjuwgpbbaMSYhdKSgqIKVBYx9r9qzzLdJXORPgy0MSeHwnEutlxtxIJIyAQQQScEHuc57BkMi4m3pdTBZTJyd7LsjCQBnmFJSc9sch1546VFjXt/3ELrOiIabW0hxpqO6XVr3gYTzSn4iSAPnWwisPtww1Kk+0PHO5wNhA59gkdAOnUnzJqMbO2vT7VpceXtbZQ2HkfCoKQBtWOuCCkHvQYmrrNalxmblb246ZJ2tLakcUBeCrYr4RgkA4IyOWM9M4mb8/JubsZiG0ttmRwHB7SA+OxXwyPs9/tZI5gdBWRq1z3pcZ65T2n0RSVtNsx+GFLwU715UrJAJwBgZOfLGKVYZEu5NvvS2FMtvpfbUYo46MEHYlzPJOfTOCRnnmg3tKUoFKUoFKUoFKUoFKUoFKUoFKUoFKUoFKUoFKUoFKUoFKUoFKUoFKUoFKUoFKUoFKUoFKUoP//Z" alt="Torres y Campos" style="height:46px;width:auto;filter:invert(1) brightness(0.85);flex-shrink:0">
+  <div class="hdr-center" style="flex:1;text-align:center">
+    <h1>HOOD <span>(</span><span>Maravilla 54</span><span>)</span></h1>
+    <p>Interior Design Budget &middot; Torres y Campos &middot; June 2026 &middot; Maravilla, Cabo San Lucas</p>
+  </div>
+  <div class="hdr-right">
+    <div class="ts">Grand Total</div>
+    <div class="tv">$3,467,811</div>
+    <div class="ts">256 items · 456 pieces</div>
+  </div>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="kl">Self-Standing Furniture</div><div class="kv gold">$2,758,173</div><div class="ks">36 areas · 456 pieces</div></div>
+  <div class="kpi"><div class="kl">Other Expenses</div><div class="kv" style="color:var(--terra)">$63,687</div><div class="ks">5 items · installation &amp; ops</div></div>
+  <div class="kpi"><div class="kl">Total Items</div><div class="kv" style="color:var(--stone)">256</div><div class="ks">36 areas · 456 pieces</div></div>
+  <div class="kpi"><div class="kl">Priority Items</div><div class="kv warn">43</div><div class="ks">Lead time ≥ 25 weeks</div></div>
+  <div class="kpi"><div class="kl">Trade Discount Avg</div><div class="kv disc">22.4%</div><div class="ks">Applied to 69 items</div></div>
+  <div class="kpi"><div class="kl">Allowance Items</div><div class="kv warn">27</div><div class="ks">$480,463 · pending spec</div></div>
+  <div class="kpi ve-kpi" onclick="scrollToVE()" title="Click for Value Engineering details"><div class="kl">VE Savings</div><div class="kv" style="color:var(--purch)" id="kpi-ve-val">$0</div><div class="ks" id="kpi-ve-sub">0 of 9 · max $197,886</div></div>
+</div>
+
+<div class="layout">
+  <div class="sidebar">
+    <div class="sb-hdr">
+      <h3>Areas</h3>
+      <input class="sb-search" id="sb-search" placeholder="Search items..." oninput="sbSearch(this.value)">
+    </div>
+    <div>
+      <div class="area-all active" id="area-all-btn" onclick="selectArea('')">
+        <div><div class="an" style="font-weight:600">All Areas</div><div class="ac">256 items</div></div>
+        <div class="atot">$2,821,860</div>
+      </div>
+      <div id="area-list"></div>
+    </div>
+    <div class="sb-footer">
+      <div class="sf-row"><span class="sf-lbl">Sum (a+b):</span><span class="sf-val">$2,821,860</span></div>
+      <div class="sf-row"><span class="sf-lbl">Procurement fee:</span><span class="sf-val">$561,295</span></div>
+      <div class="sf-row sf-total"><span class="sf-lbl">Total incl. IVA:</span><span class="sf-val">$3,383,155</span></div>
+      <div class="sf-cont"><span class="sf-lbl">Contingencies 3%:</span><span class="sf-val sf-cont-val">+ $84,656</span></div>
+      <div class="sf-row sf-grand"><span class="sf-lbl">Grand Total:</span><span class="sf-val">$3,467,811</span></div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="toolbar">
+      <span class="vl">View:</span>
+      <button class="btn active" id="btn-table" onclick="setView('table')">Table</button>
+      <button class="btn" id="btn-prio" onclick="setView('priorities')">Priorities</button>
+      <button class="btn" id="btn-ve" onclick="setView('ve')">Value Engineering</button>
+      <div class="sep"></div>
+      <span class="vl">Filter:</span>
+      <div class="srch-wrap">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input class="srch" id="search" placeholder="Name, brand..." oninput="applyFilters()">
+      </div>
+      <select class="sel" id="type-filter" onchange="applyFilters()">
+        <option value="">Type: All</option>
+        <option value="N">Scope Approved</option>
+        <option value="P">Priority</option>
+        <option value="A">Allowance</option>
+      </select>
+      <select class="sel" id="sort-sel" onchange="applyFilters()">
+        <option value="id">Sort: ID</option>
+        <option value="iva_desc">Price ↓</option>
+        <option value="iva_asc">Price ↑</option>
+        <option value="lt_desc">Lead Time ↓</option>
+        <option value="name">Name A-Z</option>
+        <option value="disc">Discount ↓</option>
+      </select>
+      <div class="rc" id="rc"></div>
+      <button class="rb-export" style="margin-left:8px" onclick="exportReview()">↓ Export Review</button>
+    </div>
+
+    <div class="rev-bar" id="rev-bar">
+      <span class="rb-label">Client Review:</span>
+      <span class="rb-pill rb-app">✓ <span id="rb-app-n">0</span> Approved</span>
+      <span class="rb-pill rb-alt">⚡ <span id="rb-alt-n">0</span> Alternative</span>
+      <span class="rb-pill rb-den">✕ <span id="rb-den-n">0</span> Denied</span>
+      <button class="rb-reset" onclick="resetReview()">Reset All</button>
+    </div>
+
+    <div class="ve-banner" id="ve-banner">
+      <span class="ve-banner-l">Value Engineering:</span>
+      <span class="ve-banner-v" id="ve-banner-applied">0 applied</span>
+      <span class="ve-banner-d" id="ve-banner-savings">Savings: $0 of $197,886 max</span>
+      <button class="ab-clear" style="margin-left:auto" onclick="clearAllVE()">Revert All VE</button>
+    </div>
+
+    <div class="area-banner" id="area-banner">
+      <div style="display:flex;align-items:center">
+        <span class="ab-label">Area:</span>
+        <span class="ab-name" id="ab-name"></span>
+        <span class="ab-stats" id="ab-stats"></span>
+      </div>
+      <button class="ab-clear" onclick="selectArea('')">✕ All Areas</button>
+    </div>
+
+    <div class="content">
+      <div id="view-table">
+        <table>
+          <thead><tr>
+            <th style="width:62px;cursor:default">IMG</th>
+            <th onclick="sortBy('id')">#</th>
+            <th onclick="sortBy('name')">Item</th>
+            <th onclick="sortBy('area')" id="th-area">Area</th>
+            <th onclick="sortBy('lt')">Lead</th>
+            <th onclick="sortBy('iva')">Total w/IVA</th>
+            <th>Type</th>
+            <th style="cursor:default;min-width:115px">Client Review</th>
+          </tr></thead>
+          <tbody id="tbl-body"></tbody>
+        </table>
+        <div class="empty" id="empty-msg" style="display:none">No items found</div>
+      </div>
+      <div id="view-prio" style="display:none"></div>
+      <div id="view-ve" style="display:none"></div>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" onclick="if(event.target===this)closeLb()">
+  <div class="lb-box">
+    <div class="lb-img" id="lb-img"></div>
+    <div class="lb-body">
+      <button class="lb-close" onclick="closeLb()">✕</button>
+      <div class="lb-id" id="lb-id"></div>
+      <div class="lb-name" id="lb-name"></div>
+      <div class="lb-brand" id="lb-brand"></div>
+      <div class="lb-area" id="lb-area"></div>
+      <div class="lb-badges" id="lb-badges"></div>
+      <div class="lb-grid" id="lb-grid"></div>
+      <div class="lb-div"></div>
+      <div class="lb-bks" id="lb-bks"></div>
+      <div id="lb-disc-box"></div>
+      <div id="lb-ve-box" class="lb-ve" style="display:none"></div>
+      <div class="lb-review">
+        <label>Client Review</label>
+        <select id="lb-cr-sel" onchange="setReviewFromLb(this.value)">
+          <option value="">&#8212; Select decision &#8212;</option>
+          <option value="approved">&#10003; Approved</option>
+          <option value="alternative">&#9889; Alternative</option>
+          <option value="denied">&#10005; Denied</option>
+        </select>
+      </div>
+      <div class="lb-comments" id="lb-comments"></div>
+      <div class="lb-nav">
+        <button onclick="lbNav(-1)">← Prev</button>
+        <span class="lb-pos" id="lb-pos"></span>
+        <button onclick="lbNav(1)">Next →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-compat.js"></script>
+
+<script>
+const COLS=["id","name","brand","lt","area","unit","qty","retail","add","sub","iva","type","comments","discount"];
+const RAW=[
+[1, "Linetta Table Lamp", "6AM Glass/ Studio 84", 29, "04 - GREAT ROOM", "Pc", 2, 4590.0, 521.32, 5111.32, 5929.13, "P", "Client approval is required prior to purchase.", 30],
+[2, "Custom Glass Brick Side Table (Installation)", "Alanor", 6, "10 - POOL PAVILLION", "Lot", 1, 4766.75, 16.21, 4782.96, 5548.23, "N", "Client approval is required prior to purchase.", 0],
+[3, "Housing for Light Fixtures", "ALBEINS", 7, "34 - LIGHTING", "Lot", 1, 2285.71, 7.77, 2293.48, 2660.44, "A", "This item is an estimated allowance.", 0],
+[4, "Alabaster Hemisphere 7.5\"", "Allied Maker", 27, "26 - POOL POWDER", "Pc", 2, 2210.0, 3293.03, 5503.03, 6383.51, "P", "Client approval is required prior to purchase.", 0],
+[5, "Arc Globe 8\"", "Allied Maker", 27, "19 - BUNK ROOM", "Pc", 1, 1270.75, 2919.22, 4189.97, 4860.37, "P", "Client approval is required prior to purchase.", 0],
+[6, "Cylinder Downlight", "Apparatus", 23, "23 - MAIN POWDER", "Pc", 2, 6630.0, 3858.88, 10488.88, 12167.1, "N", "Client approval is required prior to purchase.", 15],
+[7, "Cylinder Downlight", "Apparatus", 23, "15 - MAIN BEDROOM", "Pc", 3, 4972.5, 3317.56, 8290.06, 9616.47, "N", "Client approval is required prior to purchase.", 15],
+[8, "Aspen Rug", "Armadillo/Garde", 31, "07 - FAMILY ROOM", "Pc", 1, 6590.0, 4124.16, 10714.16, 12428.43, "P", "Client approval is required prior to purchase.", 0],
+[9, "Fizi Slab Pendant", "Articolo", 25, "21 - BEDROOM 06", "Pc", 1, 3700.0, 5676.92, 9376.92, 10877.23, "P", "Client approval is required prior to purchase.", 0],
+[10, "Kuro 450 Lantern", "Astro/ Diez Company", 19, "34 - LIGHTING", "Lot", 1, 7433.3, 506.91, 7940.21, 9210.64, "N", "Client approval is required prior to purchase.", 30],
+[11, "Kuro 250 Lantern", "Astro/Diez Company", 19, "34 - LIGHTING", "Lot", 1, 3303.65, 242.39, 3546.04, 4113.41, "N", "Client approval is required prior to purchase.", 30],
+[12, "Fuse 3 Reading Lamp", "Astro/ Diez Company", 19, "15 - MAIN BEDROOM", "Pc", 2, 385.0, 14.85, 399.85, 463.83, "N", "Client approval is required prior to purchase.", 30],
+[13, "Fuse 3 Reading Lamp", "Astro/ Diez Company", 19, "18 - BEDROOM 03", "Pc", 2, 385.0, 14.85, 399.85, 463.83, "N", "Client approval is required prior to purchase.", 30],
+[14, "Fuse 3 Reading Lamp", "Astro/ Diez Company", 19, "21 - BEDROOM 06", "Pc", 2, 385.0, 14.85, 399.85, 463.83, "N", "Client approval is required prior to purchase.", 30],
+[15, "Fuse 3 Reading Lamp", "Astro/ Diez Company", 19, "20 - BEDROOM 05", "Pc", 2, 385.0, 14.85, 399.85, 463.83, "N", "Client approval is required prior to purchase.", 30],
+[16, "Fuse 3 Reading Lamp", "Astro/Diez Company", 19, "17 - BEDROOM 02", "Pc", 2, 385.0, 26.9, 411.9, 477.8, "N", "Client approval is required prior to purchase.", 30],
+[17, "Budgeted TVs (Installation)", "AUDIOIMPACT", 19, "33 - ELECTRONICS", "Lot", 1, 1100.0, 92.04, 1192.04, 1382.77, "N", "Client approval is required prior to purchase.", 0],
+[18, "Plinth Shelf", "Audo", 12, "19 - BUNK ROOM", "Pc", 3, 1428.0, 385.46, 1813.46, 2103.61, "N", "Client approval is required prior to purchase.", 20],
+[19, "Custom Built in Bench", "Baja Stone", 19, "01 - MAIN ENTRANCE", "Pc", 1, 5145.43, 17.49, 5162.92, 5988.99, "N", "Client approval is required prior to purchase.", 0],
+[20, "Custom Travertine Side Table", "Baja Stone", 19, "04 - GREAT ROOM", "Pc", 1, 3936.29, 13.38, 3949.67, 4581.62, "N", "Client approval is required prior to purchase.", 0],
+[21, "Custom Concrete Outdoor Dining Table", "Baja Stone", 19, "09 - DINING PAVILLION", "Pc", 1, 27337.14, 92.95, 27430.09, 31818.9, "N", "Client approval is required prior to purchase.", 0],
+[22, "Custom Travertine Pedestal", "Baja Stone", 19, "07 - FAMILY ROOM", "Pc", 1, 2168.57, 7.37, 2175.94, 2524.09, "N", "Client approval is required prior to purchase.", 0],
+[23, "Custom Travertine Pedestal", "Baja Stone", 19, "15 - MAIN BEDROOM", "Pc", 1, 1758.51, 5.98, 1764.49, 2046.81, "N", "Client approval is required prior to purchase.", 0],
+[24, "Custom Wood and Stone Bench", "Baja Stone", 19, "22 - HALLWAY", "Pc", 1, 11363.97, 38.64, 11402.61, 13227.03, "N", "Client approval is required prior to purchase.", 0],
+[25, "Custom Wood Tray for Nightstand", "Baja Stone", 19, "21 - BEDROOM 06", "Pc", 2, 788.58, 2.68, 791.26, 917.86, "N", "Client approval is required prior to purchase.", 0],
+[26, "Custom George Hutchins Sconce in Niche", "Baja Stone / Ilumplan", 19, "01 - MAIN ENTRANCE", "Pc", 1, 841.14, 2.86, 844.0, 979.04, "N", "Client approval is required prior to purchase.", 0],
+[27, "Custom Fixed Light Fixture", "Baja stone", 19, "34 - LIGHTING", "Pc", 9, 5097.51, 17.33, 5114.84, 5933.21, "N", "Client approval is required prior to purchase.", 0],
+[28, "Custom Fixed Light Fixture (Lighting Wiring)", "Ilumplan", 23, "34 - LIGHTING", "Lot", 1, 517.5, 1.76, 519.26, 602.34, "N", "Client approval is required prior to purchase.", 0],
+[29, "Custom George Hutchins Sconce", "Baja Stone / Ilumplan", 19, "34 - LIGHTING", "Pc", 19, 5331.4, 18.13, 5349.53, 6205.45, "N", "Client approval is required prior to purchase.", 0],
+[30, "Custom George Hutchins Sconce (Lighting Wiring)", "Ilumplan", 23, "34 - LIGHTING", "Pc", 19, 6175.0, 516.67, 6691.67, 7762.34, "N", "Client approval is required prior to purchase.", 0],
+[31, "DBH-02", "Bandido", 17, "19 - BUNK ROOM", "Pc", 2, 550.92, 57.15, 608.07, 705.36, "N", "Client approval is required prior to purchase.", 20],
+[32, "Captains Drawer", "BDDW", 41, "15 - MAIN BEDROOM", "Pc", 2, 17340.0, 5549.77, 22889.77, 26552.13, "P", "Client approval is required prior to purchase.", 15],
+[33, "Bide Wall Light 450mm", "Bert Frank/Diez Company", 21, "12 - MASSAGE ROOM", "Pc", 3, 5985.0, 269.69, 6254.69, 7255.44, "N", "Client approval is required prior to purchase.", 30],
+[34, "Bide Wall Light 625mm", "Bert Frank/Diez Company", 21, "12 - MASSAGE ROOM", "Pc", 2, 7103.6, 305.47, 7409.07, 8594.52, "N", "Client approval is required prior to purchase.", 30],
+[35, "Achille Castiglioni Teli KD51/R Light", "Beton Brut", 18, "03 - HOME OFFICE", "Pc", 1, 6753.0, 7511.95, 14264.95, 16547.34, "N", "Client approval is required prior to purchase.", 0],
+[36, "Columbia Pool Table", "Blatt Billiards", 19, "08 - GAMES ROOM", "Lot", 1, 23404.0, 6316.81, 29720.81, 34476.14, "N", "Due to its high cost, this item will be considered", 0],
+[37, "Outlet Bocci", "Bocci/ Diez Company", 15, "15 - MAIN BEDROOM", "Pc", 1, 421.4, 26.66, 448.06, 519.75, "N", "Client approval is required prior to purchase.", 30],
+[38, "21.3 Pendant", "Bocci/ Diez Company", 19, "24 - CINEMA POWDER", "Pc", 1, 1853.18, 182.22, 2035.4, 2361.06, "N", "Client approval is required prior to purchase.", 30],
+[39, "21.1m Pendant", "Bocci/ Diez Company", 19, "24 - CINEMA POWDER", "Pc", 1, 613.9, 52.65, 666.55, 773.2, "N", "Client approval is required prior to purchase.", 30],
+[40, "14.1 Pendant", "Bocci/ Diez Company", 19, "17 - BEDROOM 02", "Pc", 3, 1691.49, 106.09, 1797.58, 2085.19, "N", "Client approval is required prior to purchase.", 30],
+[41, "14.1 Pendant", "Bocci/ Diez Company", 19, "18 - BEDROOM 03", "Pc", 3, 1691.49, 106.09, 1797.58, 2085.19, "N", "Client approval is required prior to purchase.", 30],
+[42, "Wild Dining Chair", "Bonacina", 37, "20 - BEDROOM 05", "Pc", 1, 2695.0, 1951.65, 4646.65, 5390.11, "P", "Client approval is required prior to purchase.", 0],
+[43, "Altavista Round Mirror", "Casa Midy", 10, "24 - CINEMA POWDER", "Pc", 1, 573.75, 434.8, 1008.55, 1169.92, "N", "Client approval is required prior to purchase.", 15],
+[44, "B413 Dining Chair", "Cassina/Piacere", 33, "05 - DINING ROOM", "Pc", 12, 40303.08, 563.73, 40866.81, 47405.5, "P", "Client approval is required prior to purchase.", 25],
+[45, "Custom Stone for Niche", "CDE", 7, "01 - MAIN ENTRANCE", "Lot", 1, 588.67, 2.0, 590.67, 685.18, "N", "Client approval is required prior to purchase.", 0],
+[46, "Custom Tile Shelves (Installation)", "CDE", 7, "15 - MAIN BEDROOM", "Lot", 1, 432.61, 36.2, 468.81, 543.82, "N", "Client approval is required prior to purchase.", 0],
+[47, "Custom Daybed Tile Insert (Installation)", "CDE", 7, "15 - MAIN BEDROOM", "Lot", 1, 259.57, 21.72, 281.29, 326.3, "N", "Client approval is required prior to purchase.", 0],
+[48, "Custom Built in Desk", "CDE", 7, "20 - BEDROOM 05", "Pc", 1, 2231.2, 7.59, 2238.79, 2597.0, "N", "Client approval is required prior to purchase.", 0],
+[49, "Custom Desk Tiles (Installation)", "CDE", 7, "20 - BEDROOM 05", "Lot", 1, 1211.31, 4.12, 1215.43, 1409.9, "N", "Client approval is required prior to purchase.", 0],
+[50, "Custom Daybed Tiles (Installation)", "CDE", 7, "20 - BEDROOM 05", "Lot", 1, 768.52, 2.61, 771.13, 894.51, "N", "Client approval is required prior to purchase.", 0],
+[51, "Custom Shelf (Installation)", "CDE", 7, "21 - BEDROOM 06", "Lot", 1, 328.57, 1.12, 329.69, 382.44, "N", "Client approval is required prior to purchase.", 0],
+[52, "Models on site & Samples", "CDE", 7, "35 - OTHER EXPENSES", "Lot", 1, 3500.0, 11.9, 3511.9, 4073.8, "A", "This item is an estimated allowance.", 0],
+[53, "Art Selection", "CDE", 7, "35 - OTHER EXPENSES", "Lot", 1, 8591.5, 29.21, 8620.71, 10000.02, "A", "This item is an estimated allowance.", 0],
+[54, "Laurel Bench", "Citizenry", 18, "15 - MAIN BEDROOM", "Pc", 1, 2029.0, 969.32, 2998.32, 3478.05, "N", "Client approval is required prior to purchase.", 0],
+[55, "Linea Handwoven Area Rug", "Citizenry", 19, "20 - BEDROOM 05", "Pc", 1, 847.0, 465.18, 1312.18, 1522.13, "N", "Client approval is required prior to purchase.", 0],
+[56, "Plessey Mirror", "Claude Home", 10, "23 - MAIN POWDER", "Pc", 1, 7528.5, 2549.49, 10077.99, 11690.47, "N", "Due to its high cost, this item will be considered", 10],
+[57, "Ceramic Curtain Sconce V2 by Liyang Zhang \"Allowance\"", "Claude Home", 31, "21 - BEDROOM 06", "Pc", 1, 820.0, 876.58, 1696.58, 1968.03, "P", "Client approval is required prior to purchase.", 0],
+[58, "Jardins Roam Solar Lantern", "Crate & Barrel", 27, "11 - POOL AREA", "Pc", 6, 1644.0, 3103.87, 4747.87, 5507.53, "P", "Client approval is required prior to purchase.", 0],
+[59, "Honore 75\" Oak Wood Media Console", "Crate And Barrel", 9, "18 - BEDROOM 03", "Pc", 1, 2999.0, 1290.22, 4289.22, 4975.5, "N", "Client approval is required prior to purchase.", 0],
+[60, "Relic Wall Lamp", "CTO Lighting", 19, "12 - MASSAGE ROOM", "Pc", 1, 3204.6, 111.7, 3316.3, 3846.91, "N", "Client approval is required prior to purchase.", 30],
+[61, "Paravent Bed", "Danny Kaplan", 21, "21 - BEDROOM 06", "Pc", 1, 30600.0, 13962.26, 44562.26, 51692.22, "N", "Client approval is required prior to purchase.", 0],
+[62, "Origine Outdoor Floor Lamp", "Davide Groppi", 24, "10 - POOL PAVILLION", "Pc", 1, 4088.7, 365.96, 4454.66, 5167.41, "N", "Client approval is required prior to purchase.", 0],
+[63, "Hybla Armchair", "Depadova", 21, "04 - GREAT ROOM", "Pc", 2, 15949.8, 5573.64, 21523.44, 24967.19, "N", "Client approval is required prior to purchase.", 10],
+[64, "Cono Table", "Difane", 15, "02 - COURTYARD", "Pc", 1, 1930.86, 305.67, 2236.53, 2594.37, "N", "Client approval is required prior to purchase.", 0],
+[65, "Built in Daybed Second and Third Level (Upholstery and Decor", "DM", 19, "22 - HALLWAY", "Lot", 1, 6739.21, 22.91, 6762.12, 7844.06, "N", "Client approval is required prior to purchase.", 0],
+[66, "Custom Travertine Built In Daybed (Upholstery and Decorative", "DM", 19, "02 - COURTYARD", "Lot", 1, 4721.24, 16.05, 4737.29, 5495.26, "N", "Client approval is required prior to purchase.", 0],
+[67, "Pedregal Daybed", "DM", 19, "10 - POOL PAVILLION", "Lot", 1, 6052.29, 20.58, 6072.87, 7044.53, "N", "Client approval is required prior to purchase.", 0],
+[68, "Custom Travertine Built In (Upholstery and Decorative Cushio", "DM", 19, "10 - POOL PAVILLION", "Lot", 1, 8792.97, 29.9, 8822.87, 10234.53, "N", "Client approval is required prior to purchase.", 0],
+[69, "Bristol Sofa (Decorative Cushions)", "DM", 19, "07 - FAMILY ROOM", "Lot", 1, 3349.84, 11.39, 3361.23, 3899.03, "N", "Client approval is required prior to purchase.", 0],
+[70, "Custom Leather Top for Desk", "DM", 19, "03 - HOME OFFICE", "Lot", 1, 633.4, 2.15, 635.55, 737.24, "N", "Client approval is required prior to purchase.", 0],
+[71, "Custom Helios Sofa (Upholstery and Decorative Cushions)", "DM", 19, "03 - HOME OFFICE", "Lot", 1, 6460.4, 21.97, 6482.37, 7519.55, "N", "Client approval is required prior to purchase.", 0],
+[72, "Firepit (Upholstery and Decorative Cushions)", "DM", 19, "27 - FIREPIT", "Lot", 1, 24165.64, 82.16, 24247.8, 28127.45, "N", "Client approval is required prior to purchase.", 0],
+[73, "Custom Headboard (Upholstery)", "DM", 19, "15 - MAIN BEDROOM", "Lot", 1, 4908.37, 16.69, 4925.06, 5713.07, "N", "Client approval is required prior to purchase.", 0],
+[74, "Custom Daybed (Upholstery and Decorative Cushions)", "DM", 19, "15 - MAIN BEDROOM", "Lot", 1, 4529.36, 15.4, 4544.76, 5271.92, "N", "Client approval is required prior to purchase.", 0],
+[75, "Custom Daybed (Wood)", "MG", 21, "15 - MAIN BEDROOM", "Lot", 1, 2278.15, 7.75, 2285.9, 2651.64, "N", "Client approval is required prior to purchase.", 0],
+[76, "Closet Bench Upholstery", "DM", 19, "15 - MAIN BEDROOM", "Lot", 1, 2634.8, 8.96, 2643.76, 3066.76, "N", "Client approval is required prior to purchase.", 0],
+[77, "Custom Daybed (Upholstery)", "DM", 19, "16 - MAIN BEDROOM TERRACE", "Lot", 1, 6320.32, 21.49, 6341.81, 7356.5, "N", "Client approval is required prior to purchase.", 0],
+[78, "Buenos Aires (Decorative Cushion)", "DM", 19, "17 - BEDROOM 02", "Lot", 1, 267.04, 0.91, 267.95, 310.82, "N", "Client approval is required prior to purchase.", 0],
+[79, "Custom Upholstery Closet Panel", "DM", 19, "19 - BUNK ROOM", "Lot", 1, 1581.55, 5.38, 1586.93, 1840.84, "N", "Client approval is required prior to purchase.", 0],
+[80, "Custom Bay Window (Decorative Cushions)", "DM", 19, "19 - BUNK ROOM", "Lot", 1, 1987.52, 6.76, 1994.28, 2313.36, "N", "Client approval is required prior to purchase.", 0],
+[81, "Custom Daybed (Upholstery and Decorative Cushion)", "DM", 19, "21 - BEDROOM 06", "Lot", 1, 3398.68, 11.56, 3410.24, 3955.88, "N", "Client approval is required prior to purchase.", 0],
+[82, "Custom Daybed (Upholstery and Decorative Cushions)", "DM", 19, "13 - ROOFTOP", "Lot", 1, 14921.74, 50.73, 14972.47, 17368.07, "N", "Client approval is required prior to purchase.", 0],
+[83, "Custom Carpet Floor", "DM", 19, "14 - CINEMA", "Lot", 1, 26657.13, 3040.63, 29697.76, 34449.4, "N", "Client approval is required prior to purchase.", 0],
+[84, "Acustic Panel and Frame", "DM", 19, "14 - CINEMA", "Lot", 1, 20840.63, 70.86, 20911.49, 24257.33, "N", "Client approval is required prior to purchase.", 0],
+[85, "Custom Daybed (Upholstery and Decorative Cushions)", "DM", 19, "20 - BEDROOM 05", "Lot", 1, 4343.12, 14.77, 4357.89, 5055.15, "N", "Client approval is required prior to purchase.", 0],
+[86, "Window Treatment - Rollers, Drapery Tracks, Equipments and M", "ILUMPLAN", 21, "32 - WINDOWS TREATMENT", "Lot", 1, 156339.18, 13081.21, 169420.39, 196527.65, "N", "Client approval is required prior to purchase.", 0],
+[87, "Seymour Chaise (Decorative Cushions)", "DM", 19, "18 - BEDROOM 03", "Lot", 1, 924.42, 3.14, 927.56, 1075.97, "N", "Client approval is required prior to purchase.", 0],
+[88, "Winter Covers", "DM", 8, "28 - LINENS", "Lot", 1, 3000.0, 10.2, 3010.2, 3491.83, "A", "This item is an estimated allowance.", 0],
+[89, "Decorative Curtains", "DM", 19, "32 - WINDOWS TREATMENT", "Lot", 1, 53760.55, 182.79, 53943.34, 62574.27, "N", "Client approval is required prior to purchase.", 0],
+[90, "Window Treatment - Labor", "ILUMPLAN", 21, "32 - WINDOWS TREATMENT", "Lot", 1, 11465.71, 270.03, 11735.74, 13613.46, "N", "Client approval is required prior to purchase.", 0],
+[91, "Campus Outdoor Chaise", "DWR", 17, "11 - POOL AREA", "Pc", 6, 11970.0, 2848.07, 14818.07, 17188.96, "N", "Client approval is required prior to purchase.", 0],
+[92, "Deja Side Table", "DWR", 17, "11 - POOL AREA", "Pc", 3, 2205.0, 516.05, 2721.05, 3156.42, "N", "Client approval is required prior to purchase.", 0],
+[93, "Terassi Lounge Chair", "DWR", 15, "21 - BEDROOM 06", "Pc", 2, 7390.0, 1869.29, 9259.29, 10740.78, "N", "Client approval is required prior to purchase.", 0],
+[94, "Glass Bell Pendant Flor de Murano\"Allowance\"", "ElegaLight", 21, "06 - KITCHEN", "Pc", 6, 2847.0, 4152.58, 6999.58, 8119.51, "N", "Client approval is required prior to purchase.", 27],
+[95, "Folia Ceiling lamp", "Federico Stefanovich", 20, "05 - DINING ROOM", "Pc", 2, 35280.0, 5413.29, 40693.29, 47204.22, "N", "Client approval is required prior to purchase.", 0],
+[96, "Insert Side Table", "Ferm Living", 12, "18 - BEDROOM 03", "Pc", 1, 1517.25, 694.56, 2211.81, 2565.7, "N", "Client approval is required prior to purchase.", 15],
+[97, "Lampe Cabanon Table Lamp", "Finnish Design", 25, "19 - BUNK ROOM", "Pc", 1, 748.8, 832.2, 1581.0, 1833.96, "P", "Client approval is required prior to purchase.", 20],
+[98, "Bellhope Table Lamp", "Flos/Diez Company", 19, "15 - MAIN BEDROOM", "Pc", 1, 238.0, 24.69, 262.69, 304.72, "N", "Client approval is required prior to purchase.", 30],
+[99, "Tacha Small Table Lamp", "Flos/Diez Company", 19, "14 - CINEMA", "Pc", 1, 1043.7, 108.27, 1151.97, 1336.29, "N", "Client approval is required prior to purchase.", 30],
+[100, "Primitive Wave 1 Rug", "Garde", 27, "03 - HOME OFFICE", "Pc", 1, 6313.5, 3260.44, 9573.94, 11105.77, "P", "Client approval is required prior to purchase.", 0],
+[101, "Vanity Wall Mirror", "Gubi", 15, "15 - MAIN BEDROOM", "Pc", 1, 1649.25, 538.63, 2187.88, 2537.94, "N", "Client approval is required prior to purchase.", 25],
+[102, "Grace Lounge Chair", "Gubi", 29, "17 - BEDROOM 02", "Pc", 1, 2324.25, 532.32, 2856.57, 3313.62, "P", "Client approval is required prior to purchase.", 25],
+[103, "Bohemian 72 Ottoman", "Gubi", 29, "17 - BEDROOM 02", "Pc", 1, 2024.25, 434.34, 2458.59, 2851.96, "P", "Client approval is required prior to purchase.", 25],
+[104, "Grace Lounge Chair", "Gubi", 29, "18 - BEDROOM 03", "Pc", 1, 2324.25, 532.32, 2856.57, 3313.62, "P", "Client approval is required prior to purchase.", 25],
+[105, "Butaca Criollo", "Habitación 116", 19, "22 - HALLWAY", "Pc", 1, 2564.57, 186.78, 2751.35, 3191.57, "N", "Client approval is required prior to purchase.", 0],
+[106, "Nova Teak Round Dining Table", "Harbour", 17, "16 - MAIN BEDROOM TERRACE", "Pc", 1, 4197.0, 1087.26, 5284.26, 6129.74, "N", "Client approval is required prior to purchase.", 40],
+[107, "Nova Aluminium Round Side Table", "Harbour", 17, "13 - ROOFTOP", "Pc", 1, 897.0, 193.17, 1090.17, 1264.6, "N", "Client approval is required prior to purchase.", 40],
+[108, "Bruma Sconce", "Hennenpin Made", 20, "17 - BEDROOM 02", "Pc", 2, 1984.0, 2858.56, 4842.56, 5617.37, "N", "Client approval is required prior to purchase.", 0],
+[109, "Bruma Sconce", "Hennenpin Made", 20, "18 - BEDROOM 03", "Pc", 2, 1984.0, 2858.56, 4842.56, 5617.37, "N", "Client approval is required prior to purchase.", 0],
+[110, "Yves No.18", "Henrii", 21, "15 - MAIN BEDROOM", "Pc", 1, 7920.0, 5285.21, 13205.21, 15318.04, "N", "Client approval is required prior to purchase.", 10],
+[111, "Francis No. 4 Tobacco", "Henrii", 21, "20 - BEDROOM 05", "Pc", 2, 5130.0, 4078.98, 9208.98, 10682.42, "N", "Client approval is required prior to purchase.", 10],
+[112, "Eames Executive Chair", "Herman Miller", 24, "03 - HOME OFFICE", "Pc", 1, 4518.75, 1314.8, 5833.55, 6766.92, "N", "Client approval is required prior to purchase.", 25],
+[113, "Charlie Dining Chair", "House of Leon", 11, "03 - HOME OFFICE", "Pc", 2, 1780.0, 674.84, 2454.84, 2847.61, "N", "Client approval is required prior to purchase.", 0],
+[114, "Charlie Dining Chair", "House of Leon", 11, "18 - BEDROOM 03", "Pc", 1, 890.0, 360.12, 1250.12, 1450.14, "N", "Client approval is required prior to purchase.", 0],
+[115, "Led Strip (Ilumplan)", "Ilumplan", 15, "20 - BEDROOM 05", "Lot", 1, 261.0, 0.89, 261.89, 303.79, "N", "Client approval is required prior to purchase.", 0],
+[116, "Led Strip (Installation)", "IPC", 9, "20 - BEDROOM 05", "Lot", 1, 257.14, 21.51, 278.65, 323.23, "N", "Client approval is required prior to purchase.", 0],
+[117, "Talbot 570 Picture Light", "J. Adams and Co. / Lawson Fenn", 25, "07 - FAMILY ROOM", "Pc", 2, 2660.5, 3574.42, 6234.92, 7232.51, "P", "Client approval is required prior to purchase.", 15],
+[118, "Talbot 570 Picture Light", "J. Adams and Co./ Lawson Fenni", 25, "04 - GREAT ROOM", "Pc", 1, 1330.25, 2980.93, 4311.18, 5000.97, "P", "Client approval is required prior to purchase.", 15],
+[119, "Talbot 570 Picture Light", "J. Adams and Co./ Lawson Fenni", 25, "08 - GAMES ROOM", "Pc", 1, 1330.25, 2980.93, 4311.18, 5000.97, "P", "Client approval is required prior to purchase.", 15],
+[120, "Table Lamp 04 (Linen Pleated Skirt)", "J. Hannah", 23, "07 - FAMILY ROOM", "Pc", 1, 1600.0, 3130.39, 4730.39, 5487.25, "N", "Client approval is required prior to purchase.", 0],
+[121, "Bezem Rug BEZ04", "Jaipur Living", 25, "19 - BUNK ROOM", "Pc", 1, 580.0, 413.49, 993.49, 1152.45, "P", "Client approval is required prior to purchase.", 0],
+[122, "Custom Helios Sofa (Wood Structure)", "Joselo Maderista", 17, "03 - HOME OFFICE", "Lot", 1, 11684.0, 1613.46, 13297.46, 15425.05, "N", "Client approval is required prior to purchase.", 0],
+[123, "Custom Headboard and Bed", "Joselo Maderista", 23, "20 - BEDROOM 05", "Pc", 1, 5658.0, 787.64, 6445.64, 7476.94, "N", "Client approval is required prior to purchase.", 0],
+[124, "Freya Scan Handwoven Wool Rug", "Joss and Main", 19, "18 - BEDROOM 03", "Pc", 1, 1599.0, 528.69, 2127.69, 2468.12, "N", "Client approval is required prior to purchase.", 0],
+[125, "Passage Bar Stool", "Kettal/Piacere", 33, "13 - ROOFTOP", "Pc", 3, 2403.18, 201.07, 2604.25, 3020.93, "P", "Client approval is required prior to purchase.", 25],
+[126, "Mattress Calking", "King Koil", 16, "30 - TURNKEY", "Pc", 5, 10495.0, 4798.45, 15293.45, 17740.4, "N", "Client approval is required prior to purchase.", 0],
+[127, "Mattress Full", "King Koil", 16, "30 - TURNKEY", "Pc", 4, 5996.0, 2741.46, 8737.46, 10135.45, "N", "Client approval is required prior to purchase.", 0],
+[128, "Flor de Bronce Pendant", "L'Aviva Home", 18, "20 - BEDROOM 05", "Pc", 2, 4491.0, 3418.81, 7909.81, 9175.38, "N", "Client approval is required prior to purchase.", 0],
+[129, "Capullo Sconce", "La Viva Home", 15, "18 - BEDROOM 03", "Pc", 2, 5311.0, 3904.31, 9215.31, 10689.76, "N", "Client approval is required prior to purchase.", 0],
+[130, "Seymour Chaise", "Lawson Fenning", 18, "18 - BEDROOM 03", "Pc", 1, 6513.0, 2381.29, 8894.29, 10317.38, "N", "Client approval is required prior to purchase.", 0],
+[131, "Vegetation for Pots", "LCL", 6, "31 - LANDSCAPE", "Lot", 1, 35240.0, 119.82, 35359.82, 41017.39, "A", "This item is an estimated allowance.", 0],
+[132, "Pop Up Floor Box", "Leviton/IPC", 16, "33 - ELECTRONICS", "Lot", 1, 1215.0, 101.66, 1316.66, 1527.33, "N", "Client approval is required prior to purchase.", 0],
+[133, "Rocco Sofa", "Liaigre", 38, "04 - GREAT ROOM", "Pc", 1, 15006.58, 7402.62, 22409.2, 25994.67, "P", "Client approval is required prior to purchase.", 0],
+[134, "Togo Armchair", "Ligne Roset", 19, "19 - BUNK ROOM", "Pc", 2, 7400.0, 1028.56, 8428.56, 9777.13, "N", "Client approval is required prior to purchase.", 0],
+[135, "Napa La Mer Table (Allowance)", "Living Earth Crafts", 9, "12 - MASSAGE ROOM", "Pc", 1, 4211.75, 958.57, 5170.32, 5997.57, "A", "This item is an estimated allowance.", 15],
+[136, "PH 5 Pendant", "Louis Poulsen", 31, "18 - BEDROOM 03", "Pc", 2, 2210.0, 3878.04, 6088.04, 7062.13, "P", "Client approval is required prior to purchase.", 0],
+[137, "Filia Portable Floor Lamp", "Luceplan", 19, "02 - COURTYARD", "Pc", 1, 757.4, 52.75, 810.15, 939.77, "N", "Client approval is required prior to purchase.", 30],
+[138, "Hanson Sideboard", "Lulu and Georgia", 7, "17 - BEDROOM 02", "Pc", 1, 3198.0, 1412.71, 4610.71, 5348.42, "N", "Client approval is required prior to purchase.", 0],
+[139, "Pavez Hand-Knotted Wool Rug", "Lulu and Georgia", 13, "19 - BUNK ROOM", "Pc", 1, 6509.0, 2423.41, 8932.41, 10361.6, "N", "Client approval is required prior to purchase.", 0],
+[140, "Apel Outdoor Round Side Table", "Lulu and Georgia", 9, "21 - BEDROOM 06", "Pc", 1, 398.0, 195.54, 593.54, 688.51, "N", "Client approval is required prior to purchase.", 0],
+[141, "Custom Side Table", "Maderante", 21, "07 - FAMILY ROOM", "Pc", 1, 1293.26, 383.01, 1676.27, 1944.47, "N", "Client approval is required prior to purchase.", 0],
+[142, "Kilim 105492", "Marc Phillips", 31, "04 - GREAT ROOM", "Pc", 1, 22605.0, 7605.17, 30210.17, 35043.8, "P", "Client approval is required prior to purchase.", 0],
+[143, "Yaqatoot Kilim Rug", "Marc Phillips", 37, "17 - BEDROOM 02", "Pc", 1, 7020.0, 3982.89, 11002.89, 12763.35, "P", "Client approval is required prior to purchase.", 0],
+[144, "Funiculi Sconce", "Marset/Diez Company", 19, "15 - MAIN BEDROOM", "Pc", 1, 353.82, 28.68, 382.5, 443.7, "N", "Client approval is required prior to purchase.", 0],
+[145, "Terra 1 Articulating Spot Light Pendant", "Marz Designs", 27, "20 - BEDROOM 05", "Pc", 1, 850.24, 895.06, 1745.3, 2024.54, "P", "Client approval is required prior to purchase.", 0],
+[146, "El Banquito", "Mas Idea Studio", 10, "20 - BEDROOM 05", "Pc", 2, 570.06, 62.15, 632.21, 733.36, "N", "Client approval is required prior to purchase.", 14],
+[147, "Ribbon Rubber Light No.4", "Masa", 23, "01 - MAIN ENTRANCE", "Pc", 1, 9775.0, 5947.3, 15722.3, 18237.87, "N", "Due to its high cost, this item will be considered", 15],
+[148, "Scout Folding Yacht Chair \"Allowance\"", "McKinnon and Harris", 26, "09 - DINING PAVILLION", "Pc", 14, 103684.0, 28193.48, 131877.48, 152977.88, "P", "Due to its high cost, this item will be considered", 0],
+[149, "Custom Glass Brick Side Table (Bricks)", "Menestral", 15, "10 - POOL PAVILLION", "Lot", 1, 9053.59, 939.22, 9992.81, 11591.66, "N", "Client approval is required prior to purchase.", 0],
+[150, "Custom Mirror", "Maderante", 21, "26 - POOL POWDER", "Pc", 1, 810.98, 339.0, 1149.98, 1333.98, "N", "Client approval is required prior to purchase.", 0],
+[151, "Custom Tea Organizer", "MG", 21, "15 - MAIN BEDROOM", "Pc", 1, 719.9, 2.45, 722.35, 837.93, "N", "Client approval is required prior to purchase.", 0],
+[152, "Custom Bay Window Bench", "MG", 21, "19 - BUNK ROOM", "Pc", 1, 1087.9, 3.7, 1091.6, 1266.26, "N", "Client approval is required prior to purchase.", 0],
+[153, "Custom Lovo Console", "MG", 21, "21 - BEDROOM 06", "Pc", 1, 5490.1, 18.67, 5508.77, 6390.17, "N", "Client approval is required prior to purchase.", 0],
+[154, "Custom Wood Shelf", "MG", 21, "12 - MASSAGE ROOM", "Pc", 1, 416.3, 1.42, 417.72, 484.56, "N", "Client approval is required prior to purchase.", 0],
+[155, "Custom Shelf", "MG", 21, "20 - BEDROOM 05", "Pc", 1, 1283.4, 4.36, 1287.76, 1493.8, "N", "Client approval is required prior to purchase.", 0],
+[156, "Custom Daybed (Wood Covering)", "MG", 21, "21 - BEDROOM 06", "Lot", 1, 7475.0, 25.42, 7500.42, 8700.49, "N", "Client approval is required prior to purchase.", 0],
+[157, "Frame Wall Light Medium", "Modern Metier", 35, "14 - CINEMA", "Pc", 3, 3225.75, 5016.21, 8241.96, 9560.68, "P", "Client approval is required prior to purchase.", 15],
+[158, "Augusto Sofa", "Molteni", 23, "04 - GREAT ROOM", "Pc", 1, 20893.0, 3729.3, 24622.3, 28561.87, "N", "Client approval is required prior to purchase.", 15],
+[159, "Alcocer Antica Sconce", "Monde Singulier", 35, "15 - MAIN BEDROOM", "Pc", 1, 1610.0, 3622.32, 5232.32, 6069.49, "P", "Client approval is required prior to purchase.", 0],
+[160, "Alcocer Antica Pendant", "Monde Singulier", 35, "15 - MAIN BEDROOM", "Pc", 1, 3500.0, 5081.97, 8581.97, 9955.09, "P", "Client approval is required prior to purchase.", 0],
+[161, "Custom Bronze Cup Hanger", "Ms Bronce", 18, "15 - MAIN BEDROOM", "Lot", 1, 1675.71, 307.29, 1983.0, 2300.28, "N", "Client approval is required prior to purchase.", 0],
+[162, "Custom Bronze Detail (Shelves)", "Ms Bronce", 18, "15 - MAIN BEDROOM", "Lot", 1, 1905.71, 349.21, 2254.92, 2615.71, "N", "Client approval is required prior to purchase.", 0],
+[163, "Custom Mirror", "Ms Bronce", 18, "25 - SPA POWDER", "Pc", 1, 9068.57, 1761.56, 10830.13, 12562.95, "N", "Client approval is required prior to purchase.", 0],
+[164, "Tres Vegetal Rug \"Allowance\"", "Nani Marquina", 33, "15 - MAIN BEDROOM", "Pc", 1, 2958.05, 306.87, 3264.92, 3787.31, "A", "This item is an estimated allowance.", 10],
+[165, "X-Large Ceramic Funnel Pendant in Mud", "Natalie Page", 23, "21 - BEDROOM 06", "Pc", 2, 3762.1, 3660.32, 7422.42, 8610.01, "N", "Client approval is required prior to purchase.", 15],
+[166, "Applique Volet Pivotante", "Nemo Lighting / Diez Company", 19, "17 - BEDROOM 02", "Pc", 4, 1720.0, 229.97, 1949.97, 2261.97, "N", "Client approval is required prior to purchase.", 0],
+[167, "Wall Lamp", "Nilufar", 18, "08 - GAMES ROOM", "Pc", 2, 14040.0, 10612.78, 24652.78, 28597.22, "N", "Due to its high cost, this item will be considered", 0],
+[168, "Zero Basket Sand-Mix Rug", "Nordic Knots", 17, "15 - MAIN BEDROOM", "Pc", 1, 1015.75, 729.05, 1744.8, 2023.96, "N", "Client approval is required prior to purchase.", 0],
+[169, "All Hands Beige Rug", "Nordic Knots", 14, "21 - BEDROOM 06", "Pc", 1, 2035.75, 1422.53, 3458.28, 4011.6, "N", "Client approval is required prior to purchase.", 0],
+[170, "Storm Small Sun", "One A", 19, "06 - KITCHEN", "Pc", 2, 1104.0, 2659.44, 3763.44, 4365.59, "N", "Client approval is required prior to purchase.", 0],
+[171, "Storm Small Sun", "One A", 19, "19 - BUNK ROOM", "Pc", 4, 2208.0, 2908.71, 5116.71, 5935.38, "N", "Client approval is required prior to purchase.", 0],
+[172, "Custom Glass Brick Side Table (Metal)", "Paulo Meza", 18, "10 - POOL PAVILLION", "Pc", 1, 931.7, 3.17, 934.87, 1084.45, "N", "Client approval is required prior to purchase.", 0],
+[173, "Custom Glass Brick Side Table (Metal Templates)", "Paulo Meza", 18, "10 - POOL PAVILLION", "Lot", 1, 1090.86, 3.71, 1094.57, 1269.7, "N", "Client approval is required prior to purchase.", 0],
+[174, "Lure Radiata Spring 1", "Pelle Design", 29, "25 - SPA POWDER", "Pc", 1, 8925.0, 5426.67, 14351.67, 16647.94, "P", "Client approval is required prior to purchase.", 15],
+[175, "Buenos Aires Chaise", "Pierre Frey", 30, "17 - BEDROOM 02", "Pc", 1, 6209.0, 2349.9, 8558.9, 9928.32, "P", "Client approval is required prior to purchase.", 30],
+[176, "Magnolia Armchair", "Poliform/ Piacere", 33, "02 - COURTYARD", "Pc", 2, 7621.98, 25.91, 7647.89, 8871.55, "P", "Client approval is required prior to purchase.", 25],
+[177, "Orbit Side Table", "Poliform/ Piacere", 33, "04 - GREAT ROOM", "Pc", 1, 2905.27, 9.88, 2915.15, 3381.57, "P", "Client approval is required prior to purchase.", 25],
+[178, "Arthur Reading Lamp Allowance", "Poliform/ Piacere", 33, "04 - GREAT ROOM", "Pc", 1, 2308.0, 829.18, 3137.18, 3639.13, "A", "This item is an estimated allowance.", 0],
+[179, "Ketch Armchair", "Poliform/ Piacere", 33, "10 - POOL PAVILLION", "Pc", 4, 26131.8, 88.85, 26220.65, 30415.95, "P", "Client approval is required prior to purchase.", 25],
+[180, "Bristol Sofa & Ottoman", "Poliform/ Piacere", 33, "07 - FAMILY ROOM", "Lot", 1, 18552.0, 63.08, 18615.08, 21593.49, "P", "Client approval is required prior to purchase.", 25],
+[181, "Magnolia Dining Chair", "Poliform/Piacere", 33, "02 - COURTYARD", "Pc", 4, 10907.0, 37.08, 10944.08, 12695.13, "P", "Client approval is required prior to purchase.", 25],
+[182, "Helga Floor Lamp Allowance", "Poliform/Piacere", 33, "04 - GREAT ROOM", "Pc", 1, 3381.0, 920.11, 4301.11, 4989.29, "A", "This item is an estimated allowance.", 0],
+[183, "Magnolia Dining Chair", "Poliform/Piacere", 33, "16 - MAIN BEDROOM TERRACE", "Pc", 2, 5800.94, 889.86, 6690.8, 7761.33, "P", "Client approval is required prior to purchase.", 25],
+[184, "Petal Sconce", "Rakumba/ Diez Company", 21, "20 - BEDROOM 05", "Pc", 2, 4344.0, 215.45, 4559.45, 5288.96, "N", "Client approval is required prior to purchase.", 0],
+[185, "Cloud Modular Sofa", "RH", 14, "14 - CINEMA", "Pc", 8, 22536.0, 9428.55, 31964.55, 37078.88, "N", "Client approval is required prior to purchase.", 0],
+[186, "Cloud Ottoman", "RH", 14, "14 - CINEMA", "Pc", 8, 15888.0, 6349.27, 22237.27, 25795.23, "N", "Client approval is required prior to purchase.", 0],
+[187, "Low Profile Rug Pads", "RH", 21, "30 - TURNKEY", "Lot", 1, 4355.0, 1248.85, 5603.85, 6500.47, "N", "Client approval is required prior to purchase.", 0],
+[188, "Petal Pendant", "Roll And Hill", 21, "17 - BEDROOM 02", "Pc", 2, 3621.0, 4202.18, 7823.18, 9074.89, "N", "Client approval is required prior to purchase.", 15],
+[189, "Duo Table Lamp", "Santa and Cole/ Diez Company", 19, "03 - HOME OFFICE", "Pc", 1, 1363.43, 96.29, 1459.72, 1693.28, "N", "Client approval is required prior to purchase.", 0],
+[190, "Basica Minima Bateria", "Santa and Cole/ Diez Company", 19, "14 - CINEMA", "Pc", 6, 4460.4, 304.18, 4764.58, 5526.91, "N", "Client approval is required prior to purchase.", 30],
+[191, "Moragas Table Lamp", "Santa and Cole/ Diez Company", 19, "20 - BEDROOM 05", "Pc", 1, 2098.1, 137.38, 2235.48, 2593.16, "N", "Client approval is required prior to purchase.", 0],
+[192, "The Santa Barbara Umbrella", "Santa Barbara", 11, "11 - POOL AREA", "Pc", 3, 17724.0, 4285.1, 22009.1, 25530.56, "N", "Client approval is required prior to purchase.", 0],
+[193, "The Santa Barbara Umbrella Fixed Floor (Wetdeck)", "Santa Barbara", 11, "11 - POOL AREA", "Pc", 2, 10666.0, 2543.51, 13209.51, 15323.03, "N", "Client approval is required prior to purchase.", 0],
+[194, "Custom Tile Shelves", "David Ramirez", 10, "15 - MAIN BEDROOM", "Lot", 1, 328.57, 204.67, 533.24, 618.56, "N", "Client approval is required prior to purchase.", 0],
+[195, "Custom Daybed Tile Insert", "Sergio Martin", 7, "15 - MAIN BEDROOM", "Lot", 1, 157.71, 116.7, 274.41, 318.32, "N", "Client approval is required prior to purchase.", 0],
+[196, "Custom Shelf (Tile)", "David Ramirez", 10, "21 - BEDROOM 06", "Lot", 1, 525.71, 205.05, 730.76, 847.68, "N", "Client approval is required prior to purchase.", 0],
+[197, "Furniture Installation", "SERMAPARTS", 6, "35 - OTHER EXPENSES", "Lot", 1, 22000.0, 74.8, 22074.8, 25606.77, "A", "This item is an estimated allowance.", 0],
+[198, "Iris Sconce", "Siemon and Salazar", 15, "21 - BEDROOM 06", "Pc", 2, 8250.0, 128.39, 8378.39, 9718.93, "N", "Client approval is required prior to purchase.", 0],
+[199, "Parc 01 Table Lamp", "Spartan Shop", 13, "15 - MAIN BEDROOM", "Pc", 1, 855.0, 730.64, 1585.64, 1839.34, "N", "Client approval is required prior to purchase.", 0],
+[200, "Strict Counter Stool", "Stahl & Band", 21, "06 - KITCHEN", "Pc", 8, 20400.0, 13599.39, 33999.39, 39439.29, "N", "Client approval is required prior to purchase.", 15],
+[201, "The Curve Chaise Lounger", "Studio RedRock", 13, "11 - POOL AREA", "Pc", 4, 8636.8, 3095.13, 11731.93, 13609.04, "N", "Client approval is required prior to purchase.", 20],
+[202, "Clive Lonstein Table", "Studio Twenty-Seven", 30, "04 - GREAT ROOM", "Pc", 1, 52425.0, 12586.38, 65011.38, 75413.2, "P", "Client approval is required prior to purchase.", 10],
+[203, "Custom AR11 Sconce", "Taller Objeto", 17, "23 - MAIN POWDER", "Pc", 2, 194.28, 56.28, 250.56, 290.65, "N", "Client approval is required prior to purchase.", 0],
+[204, "Custom AR11 Sconce", "Taller Objeto", 17, "15 - MAIN BEDROOM", "Pc", 1, 97.14, 27.27, 124.41, 144.32, "N", "Client approval is required prior to purchase.", 0],
+[205, "Custom Daybed (Tiles)", "Tata", 16, "20 - BEDROOM 05", "Lot", 1, 1037.03, 204.91, 1241.94, 1440.65, "N", "Client approval is required prior to purchase.", 0],
+[206, "Custom Desk Tiles", "Tata", 16, "20 - BEDROOM 05", "Lot", 1, 1254.46, 235.5, 1489.96, 1728.35, "N", "Client approval is required prior to purchase.", 0],
+[207, "Avon Dresser", "The Citizenry", 13, "19 - BUNK ROOM", "Pc", 1, 3469.0, 1509.75, 4978.75, 5775.35, "N", "Client approval is required prior to purchase.", 0],
+[208, "Knot Mirror", "The Expert", 21, "15 - MAIN BEDROOM", "Pc", 1, 1990.0, 981.56, 2971.56, 3447.01, "N", "Client approval is required prior to purchase.", 0],
+[209, "Polito Ottoman", "The Expert", 17, "15 - MAIN BEDROOM", "Pc", 1, 1275.0, 594.28, 1869.28, 2168.36, "A", "This item is an estimated allowance.", 15],
+[210, "Double Slopping Block Wall Lamp", "The Invisible Collection", 27, "15 - MAIN BEDROOM", "Lot", 1, 1961.0, 3698.88, 5659.88, 6565.46, "P", "Client approval is required prior to purchase.", 0],
+[211, "Simple Slopping Block Wall Lamp", "The Invisible Collection", 27, "15 - MAIN BEDROOM", "Pc", 4, 4372.0, 5099.4, 9471.4, 10986.82, "P", "Client approval is required prior to purchase.", 0],
+[212, "Pot Selection (Trinitate)", "Trinitate", 21, "31 - LANDSCAPE", "Lot", 1, 26174.7, 2715.36, 28890.06, 33512.47, "N", "Client approval is required prior to purchase.", 0],
+[213, "Ravine Ceiling Mount", "TRNK", 23, "23 - MAIN POWDER", "Pc", 2, 666.0, 642.35, 1308.35, 1517.69, "N", "Client approval is required prior to purchase.", 10],
+[214, "Marble Plinth Table", "TRNK", 10, "21 - BEDROOM 06", "Pc", 2, 4120.0, 1964.75, 6084.75, 7058.31, "N", "Client approval is required prior to purchase.", 20],
+[215, "Txt.02 Large Tabouret", "TXT URE", 11, "22 - HALLWAY", "Pc", 2, 1874.28, 236.58, 2110.86, 2448.6, "N", "Client approval is required prior to purchase.", 0],
+[216, "Plusminus Lighting", "Vibia/Diez Company", 27, "08 - GAMES ROOM", "Pc", 1, 2775.57, 177.57, 2953.14, 3425.64, "P", "Client approval is required prior to purchase.", 30],
+[217, "Shan Flush Mount", "Virginia Sin", 13, "23 - MAIN POWDER", "Pc", 1, 556.75, 557.1, 1113.85, 1292.07, "N", "Client approval is required prior to purchase.", 15],
+[218, "Anton Ceramic Blue Sconce Mini", "Volker Haug Studio/ Garde", 27, "15 - MAIN BEDROOM", "Pc", 2, 2130.0, 3761.96, 5891.96, 6834.67, "P", "Client approval is required prior to purchase.", 0],
+[219, "Bruce Alto Sconce", "Volker Haug Studio/Garde", 27, "07 - FAMILY ROOM", "Pc", 2, 5985.0, 5002.67, 10987.67, 12745.7, "P", "Client approval is required prior to purchase.", 0],
+[220, "Concrete Pedestal Outdoor Side Table 18\"", "Westelm", 9, "16 - MAIN BEDROOM TERRACE", "Pc", 2, 798.0, 381.87, 1179.87, 1368.65, "N", "Client approval is required prior to purchase.", 0],
+[221, "Custom Case Sideboard", "Westwood", 23, "04 - GREAT ROOM", "Pc", 1, 17216.65, 1786.06, 19002.71, 22043.14, "N", "Client approval is required prior to purchase.", 0],
+[222, "Custom Meridiani Low Table", "Monda Factory", 15, "04 - GREAT ROOM", "Pc", 1, 4424.02, 1161.33, 5585.35, 6479.01, "N", "Client approval is required prior to purchase.", 0],
+[223, "Custom Walnut Console", "Maderante", 21, "04 - GREAT ROOM", "Pc", 1, 3915.98, 521.64, 4437.62, 5147.64, "N", "Client approval is required prior to purchase.", 0],
+[224, "Custom Tacchini Walnut Table", "Westwood", 23, "05 - DINING ROOM", "Pc", 1, 34170.93, 116.18, 34287.11, 39773.05, "N", "Client approval is required prior to purchase.", 0],
+[225, "Custom Millwork Screen", "Maderante", 21, "03 - HOME OFFICE", "Pc", 1, 5863.75, 608.31, 6472.06, 7507.59, "N", "Client approval is required prior to purchase.", 0],
+[226, "Custom Headboard and Bed Carpentry", "Westwood", 23, "15 - MAIN BEDROOM", "Lot", 1, 40762.42, 138.59, 40901.01, 47445.17, "N", "Client approval is required prior to purchase.", 0],
+[227, "Custom Headboard and Bed Carpentry", "DM", 19, "17 - BEDROOM 02", "Lot", 1, 13010.69, 44.24, 13054.93, 15143.72, "N", "Client approval is required prior to purchase.", 0],
+[228, "Custom Headboard and Bed Carpentry", "DM", 19, "18 - BEDROOM 03", "Lot", 1, 12747.46, 43.34, 12790.8, 14837.33, "N", "Client approval is required prior to purchase.", 0],
+[229, "Niche (wood)", "DM", 19, "17 - BEDROOM 02", "Lot", 1, 1268.29, 4.31, 1272.6, 1476.22, "N", "Client approval is required prior to purchase.", 0],
+[230, "Niche (wood)", "DM", 19, "18 - BEDROOM 03", "Lot", 1, 1268.29, 4.31, 1272.6, 1476.22, "N", "Client approval is required prior to purchase.", 0],
+[231, "Radius Nesting Coffee Table", "Williams and Sonoma", 13, "19 - BUNK ROOM", "Pc", 1, 1195.0, 836.65, 2031.65, 2356.71, "N", "Client approval is required prior to purchase.", 0],
+[232, "Furniture Pulls", "", 8, "29 - DECORATIVE", "Lot", 1, 300.0, 31.12, 331.12, 384.1, "A", "This item is an estimated allowance.", 0],
+[233, "Custom Full Body Mirror", "Maderante", 21, "26 - POOL POWDER", "Pc", 1, 1170.7, 398.39, 1569.09, 1820.14, "N", "Client approval is required prior to purchase.", 0],
+[234, "Budgeted TVs", "AUDIOIMPACT", 19, "33 - ELECTRONICS", "Lot", 1, 23435.0, 1960.85, 25395.85, 29459.19, "N", "Client approval is required prior to purchase.", 0],
+[235, "Light Bulbs (Allowance)", "Ilumplan", 10, "34 - LIGHTING", "Lot", 1, 1000.0, 3.4, 1003.4, 1163.94, "A", "This item is an estimated allowance.", 0],
+[236, "Tile Bedroom Signage", "Laura Barocio", 11, "30 - TURNKEY", "Lot", 1, 1350.0, 4.59, 1354.59, 1571.32, "A", "This item is an estimated allowance.", 0],
+[237, "Stationary", "", 14, "29 - DECORATIVE", "Lot", 1, 800.0, 2.72, 802.72, 931.16, "A", "This item is an estimated allowance.", 0],
+[238, "Linens (Imported)", "", 16, "28 - LINENS", "Lot", 1, 35000.0, 16002.48, 51002.48, 59162.88, "A", "This item is an estimated allowance.", 0],
+[239, "Pots Shipping", "Trinitate", 3, "36 - FULL CARGO SHIPPING", "Lot", 1, 5885.71, 20.01, 5905.72, 6850.64, "A", "This item is an estimated allowance.", 0],
+[240, "Linens (Local)", "", 12, "28 - LINENS", "Lot", 1, 25714.29, 3235.23, 28949.52, 33581.44, "A", "This item is an estimated allowance.", 0],
+[241, "Turnkey Installation", "", 4, "30 - TURNKEY", "Lot", 1, 3000.0, 10.2, 3010.2, 3491.83, "A", "This item is an estimated allowance.", 0],
+[242, "Turnkey Kitchen (Imported)", "", 14, "30 - TURNKEY", "Lot", 1, 45000.0, 25820.58, 70820.58, 82151.87, "A", "This item is an estimated allowance.", 0],
+[243, "Turnkey Kitchen (Local)", "", 8, "30 - TURNKEY", "Lot", 1, 22857.14, 2371.2, 25228.34, 29264.87, "A", "This item is an estimated allowance.", 0],
+[244, "Decorative Items (Imported)", "", 16, "29 - DECORATIVE", "Lot", 1, 50000.0, 28689.54, 78689.54, 91279.87, "A", "This item is an estimated allowance.", 0],
+[245, "Decorative Items (Local)", "", 12, "29 - DECORATIVE", "Lot", 1, 28571.43, 2964.0, 31535.43, 36581.1, "A", "This item is an estimated allowance.", 0],
+[246, "Custom Concrete Outdoor Dining Table (Base)", "CDE", 7, "09 - DINING PAVILLION", "Lot", 1, 1030.92, 3.51, 1034.43, 1199.94, "N", "Client approval is required prior to purchase.", 0],
+[247, "Full Body Mirrors", "Zara Home", 5, "29 - DECORATIVE", "Pc", 6, 1508.22, 302.78, 1811.0, 2100.76, "N", "Client approval is required prior to purchase.", 0],
+[248, "Custom Wood Shelf", "Maderante", 21, "15 - MAIN BEDROOM", "Pc", 2, 1495.0, 5.08, 1500.08, 1740.09, "A", "This item is an estimated allowance.", 0],
+[249, "Custom Wood Shelf", "Maderante", 21, "21 - BEDROOM 06", "Pc", 1, 747.5, 2.54, 750.04, 870.05, "A", "This item is an estimated allowance.", 0],
+[250, "Charlie Dining chair", "House of Leon", 11, "17 - BEDROOM 02", "Pc", 1, 890.0, 360.12, 1250.12, 1450.14, "N", "Client approval is required prior to purchase.", 0],
+[251, "Staging and Fine Cleaning", "Sermaparts", 6, "35 - OTHER EXPENSES", "Lot", 1, 12000.0, 40.8, 12040.8, 13967.33, "A", "This item is an estimated allowance.", 0],
+[252, "Warehouse", "SERMAPARTS", 4, "35 - OTHER EXPENSES", "Lot", 1, 8625.0, 29.33, 8654.33, 10039.02, "A", "This item is an estimated allowance.", 0],
+[253, "Folia Ceiling lamp (Installation)", "Ilumplan", 7, "05 - DINING ROOM", "Lot", 1, 5000.0, 17.0, 5017.0, 5819.72, "N", "Client approval is required prior to purchase.", 0],
+[254, "Pedregal Daybed (Upholstery)", "DM", 19, "10 - POOL PAVILLION", "Lot", 1, 1452.68, 4.94, 1457.62, 1690.84, "N", "Client approval is required prior to purchase.", 0],
+[255, "Custom AR11 Sconce", "Taller Objeto", 17, "23 - MAIN POWDER", "Pc", 2, 194.28, 20.16, 214.44, 248.75, "N", "Client approval is required prior to purchase.", 0],
+[256, "Piacere Shipment Consolidation", "Piacere", 5, "36 - FULL CARGO SHIPPING", "Lot", 1, 4000.0, 13.6, 4013.6, 4655.78, "N", "This allowance consists of a consolidated shipment", 0]
+];
+
+const IMGS={"1": "https://cdn.shopify.com/s/files/1/0622/7388/0195/files/Screenshot_2024-11-14_alle_11.35.05_9d641809-9082-47f7-a1da-b209c7f12f9f.png?v=1736173156", "2": "https://i.pinimg.com/736x/4d/0a/7f/4d0a7f63340dffb5f4936c90f948ae08.jpg", "4": "https://www.alliedmaker.com/site/Images/Product%20Images/WAC-084_3.jpg", "5": "https://www.alliedmaker.com/site/Images/Product%20Images/CEI-017_1.jpg", "6": "https://apparatusstudio.com/cdn/shop/files/APPARATUS_CYLINDER_DOWNLIGHT_01.jpg?v=1763152302&width=1280", "7": "https://apparatusstudio.com/cdn/shop/files/APPARATUS_CYLINDER_DOWNLIGHT_01.jpg?v=1763152302&width=1280", "8": "https://cdn.sanity.io/images/api3knx1/production/5d0cccf91a68493a4abc036e4fa8a91e7f48c11d-2600x3466.png/ARM_Aspen_Sandstorm_Top.png?bg=F0EEE9&w=1024&auto=format", "9": "https://articolostudios.com/wp-content/uploads/2019/03/Articolo-Studios-Slab-Pendant-Fizi-Brass-On-1-672x1024.jpg", "10": "https://assets.astrolighting.com/cdn-cgi/image/fit=crop%2cformat=auto%2cbackground=%23f3f3f3%2cquality=85%2cwidth=936%2cheight=936/images/original/47876-1430002-p1.jpg", "11": "https://assets.astrolighting.com/cdn-cgi/image/fit=crop%2cformat=auto%2cquality=85%2cwidth=1170%2cheight=1170/images/original/47883-1430001-p2.jpg", "12": "https://assets.astrolighting.com/cdn-cgi/image/fit=crop%2cformat=auto%2cbackground=%23f3f3f3%2cquality=85%2cwidth=936%2cheight=936/images/original/86300-1215126-p1.jpg", "13": "https://assets.astrolighting.com/cdn-cgi/image/fit=crop%2cformat=auto%2cbackground=%23f3f3f3%2cquality=85%2cwidth=936%2cheight=936/images/original/86300-1215126-p1.jpg", "14": "https://assets.astrolighting.com/cdn-cgi/image/fit=crop%2cformat=auto%2cbackground=%23f3f3f3%2cquality=85%2cwidth=936%2cheight=936/images/original/86300-1215126-p1.jpg", "15": "https://assets.astrolighting.com/cdn-cgi/image/fit=crop%2cformat=auto%2cbackground=%23f3f3f3%2cquality=85%2cwidth=936%2cheight=936/images/original/86300-1215126-p1.jpg", "16": "https://assets.astrolighting.com/cdn-cgi/image/fit=crop%2cformat=auto%2cbackground=%23f3f3f3%2cquality=85%2cwidth=936%2cheight=936/images/original/86300-1215126-p1.jpg", "17": "https://m.media-amazon.com/images/I/91nMjhAz3oL._AC_SX300_SY300_QL70_ML2_.jpg", "18": "https://audocph.com/cdn/shop/files/7050960_Plinth_Shelf_Brown_Grey_Kendzo_Marble_Front_430x_0e2d7b3e-865f-4505-a6ff-edef309544f4.png?v=1755866454", "19": "https://i.pinimg.com/736x/0b/07/69/0b0769a308dd4017120e3909ef0ac91a.jpg", "20": "https://i.pinimg.com/736x/88/eb/ab/88ebab55acaa48768f6fff9e05b1fc7c.jpg", "21": "https://i.pinimg.com/736x/38/ec/dc/38ecdc125a8152bfaa89071f6622defd.jpg", "22": "https://i.pinimg.com/736x/5f/e0/78/5fe0782b731117908c0a4bc4d6179deb.jpg", "23": "https://i.pinimg.com/736x/93/4f/2c/934f2cca36a3017fe69dd4b535a8d37b.jpg", "24": "https://i.pinimg.com/736x/d3/36/74/d33674b4803916ade95dc45d75cccb63.jpg", "25": "https://i.pinimg.com/736x/91/11/32/911132d905aac75716ca6df45bc613f9.jpg", "26": "https://i.pinimg.com/736x/2f/73/cd/2f73cd4a5df3f0f71fab223aa5c0152d.jpg", "27": "https://i.pinimg.com/736x/6d/60/c9/6d60c9bc3b68e8e61dab1edd72cb997d.jpg", "28": "https://i.pinimg.com/736x/6d/60/c9/6d60c9bc3b68e8e61dab1edd72cb997d.jpg", "29": "https://www.incommonwith.com/cdn/shop/files/InCommonWith_LucaWallSconce_SideView_On_Stone.jpg?v=1746202384&width=1150", "30": "https://www.incommonwith.com/cdn/shop/files/InCommonWith_LucaWallSconce_SideView_On_Stone.jpg?v=1746202384&width=1150", "31": "https://bandidostudio.com/wp-content/uploads/2023/10/Design-House-2025-Bandido-Amy-Bello-DOMA-DESIGN-1-1366x2048.webp", "32": "https://dw89lchk0c9fs.cloudfront.net/22050004a-b-2.jpg", "33": "https://bertfrank.co.uk/cdn/shop/files/Bide_180_Brushed_Brass_On_815x.jpg?v=1718639202", "34": "https://bertfrank.co.uk/cdn/shop/files/Bide_180_Brushed_Brass_On_815x.jpg?v=1718639202", "35": "https://betonbrut.co.uk/wp-content/uploads/2024/09/G280-Kd51R-Teli-ceiling-lamp-Castiglioni-1-1024x1024.jpg", "36": "https://blattbilliards.com/cdn/shop/products/columbia_pt.jpg?v=1587136995", "37": "https://22system.com/cdn/shop/files/22.3.27-linear-w.png?v=1774895078", "38": "https://assets.bocci.com/site/photography/Products/series-21/Random/_2160x2879_crop_center-center_82_line/21.3-Random-On.jpg.webp", "39": "https://assets.bocci.com/site/photography/Products/series-21/Random/_2160x2879_crop_center-center_82_line/21.1-Random-On.jpg.webp", "40": "https://assets.bocci.com/site/photography/Products/series-14/Random/_2160x2879_crop_center-center_82_line/14.1-Random-Clear-On.jpg.webp", "41": "https://assets.bocci.com/site/photography/Products/series-14/Random/_2160x2879_crop_center-center_82_line/14.1-Random-Clear-On.jpg.webp", "42": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyz44BKgXs66AVCC9S1hfkZ0h_Og3khtndqcT3X-BFdbDd2Dg_upoV83-3&s=10", "43": "https://www.casamidy.com/furniture/image/1588100941.jpg", "44": "https://www.cassina.com/content/dam/ld/cassina/products/c/a/b/413-cab-413/03_dettagli/02_dettagli-cab-413.jpg/jcr:content/renditions/cq5dam.thumbnail.2200.2200.jpg", "45": "https://i.pinimg.com/474x/95/4d/18/954d181b02b4ba3b8bd9f681e6801d59.jpg", "46": "https://i.pinimg.com/736x/15/38/14/153814e250e778ca0a4e380d1362da60.jpg", "47": "https://i.pinimg.com/736x/c3/51/02/c3510248f1a7cc00de17df28c50400a9.jpg", "48": "https://i.pinimg.com/736x/93/a5/6e/93a56e45b2ec38db1c394343cf5e8a42.jpg", "54": "https://orbit-dev.havenly.com/5110/products/35/frames/4/?background=ffffff&feature=UPHOLSTERY:21&feature=WOOD-FINISH:13&origin=cylindo-product&type=cylindo_360_32frames&size=1600", "55": "https://www.the-citizenry.com/cdn/shop/files/Linea_Area_Rug_Natural_2.jpg?format=webp&v=1758570129&width=800", "56": "https://claudehome.com/cdn/shop/files/Plessey-Mirror-by-Novocastrian_852cc131-c31d-4762-bb7d-6f0e174ff97e.jpg?v=1752740401&width=990", "57": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsu42adcIeoNpj1ALWb6bnnkSQx1zuqbz9VpZCqxuVqWzn5maFGynJ1Lk&s=10", "58": "https://cb.scene7.com/is/image/Crate/RoamTeakLanternSSS25_VND", "59": "https://cb.scene7.com/is/image/Crate/Honore74inMediaConsoleAV2SOSSF22", "60": "https://ctolighting.co.uk/wp-content/uploads/2024/10/CTO-22.7.245271-2-1055x788.jpg", "61": "https://cdn.shopify.com/s/files/1/0604/7773/5136/files/DannyKaplanDelfCollection10711_1600x.jpg?v=1716233687", "62": "https://www.davidegroppi.com/Site/Products/1A230-1A231-1A232-ORIGINE/Webimages/image-thumb__804__sliderZoom/ORIGINE_01B.jpg", "63": "https://www.depadova.com/wp-content/uploads/2025/04/Copertina_Poltrona_Hybla.jpg", "64": "https://difane.com.mx/cdn/shop/files/Cono_05.jpg?v=1747690073&width=3000", "65": "https://i.pinimg.com/736x/1a/8f/0d/1a8f0d96fea16ecfade51f7a596c96a1.jpg", "66": "https://i.pinimg.com/736x/69/6c/ec/696cecfb4117fca2b1a4f4d7fdadbc95.jpg", "67": "https://i.pinimg.com/736x/ae/1a/87/ae1a877ee746f29af1a6f1cef9051c00.jpg", "68": "https://i.pinimg.com/736x/c9/65/b1/c965b1e584d96da0a1ff91cee3cde0a1.jpg", "69": "https://i.pinimg.com/736x/9f/ee/63/9fee634b0426853c2cc3567d283cda20.jpg", "70": "https://i.pinimg.com/736x/af/94/7a/af947aad45f59c2362439d5936ba0fd1.jpg", "71": "https://i.pinimg.com/736x/20/91/78/2091787a07cabd11d33459f9a9c13a2a.jpg", "72": "https://i.pinimg.com/736x/38/98/ec/3898ecbd2787b945c4a8aafc37d06cbc.jpg", "73": "https://i.pinimg.com/736x/da/28/8a/da288a6e46c67857d39119984d456a69.jpg", "74": "https://i.pinimg.com/736x/c3/51/02/c3510248f1a7cc00de17df28c50400a9.jpg", "75": "https://i.pinimg.com/736x/c3/51/02/c3510248f1a7cc00de17df28c50400a9.jpg", "76": "https://i.pinimg.com/736x/17/0b/ac/170bacc9f9c0e3fcfe52d3ce05451d21.jpg", "77": "https://i.pinimg.com/736x/6b/90/28/6b90281b9be3cbca17ecb2252b300c83.jpg", "78": "https://i.pinimg.com/736x/c9/e4/2c/c9e42cd05ee199cc24f0be0244fdeb74.jpg", "79": "https://i.pinimg.com/736x/e6/fb/e2/e6fbe2e1c3c282f35b4b61ae6a834864.jpg", "80": "https://i.pinimg.com/736x/e6/fb/e2/e6fbe2e1c3c282f35b4b61ae6a834864.jpg", "81": "https://i.pinimg.com/736x/df/75/74/df7574e7d74ab184be2c97cb89798cde.jpg", "82": "https://i.pinimg.com/736x/e1/ae/01/e1ae017434585fb20f3093a126a589d4.jpg", "83": "https://i.pinimg.com/736x/c5/0e/54/c50e545cbf85554b893e153ae3a310d4.jpg", "84": "https://i.pinimg.com/736x/ff/7c/76/ff7c76c8473110667954cf12d7ab32fb.jpg", "85": "https://i.pinimg.com/736x/c3/13/ad/c313adacc0805c1dee70b8d910a32092.jpg", "86": "https://i.pinimg.com/webp/1200x/2a/ea/2a/2aea2a71b3db00e1d966461ca45a1ab8.webp", "87": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTykEOyr4yDz1YhytMdEVwSWxoGIq_FOGviiB-zfPlYvw&s", "89": "https://i.pinimg.com/736x/ff/f0/8b/fff08b544f25afcc71bf458008deb693.jpg", "90": "https://i.pinimg.com/webp/1200x/2a/ea/2a/2aea2a71b3db00e1d966461ca45a1ab8.webp", "91": "https://images.hermanmiller.group/asset/a1b3c55b-0c1e-428b-ac96-4ce3eff86fc8/W/DWR_2602817_100711515_pebble_grey_f3.png?trim=auto&trim-sd=1&blend-mode=darken&blend=f8f8f8&bg=f8f8f8&auto=format&w=1200&q=68&h=1000", "92": "https://santabarbaradesigns.com/wp-content/uploads/2020/05/SBCOLLECTIONS-1024x945.jpg", "93": "https://images.hermanmiller.group/asset/07ca7692-dc9d-4dbb-b643-7937861cb446/W/DWR_2195405_100069256_papyrus_teak_a.png?trim=auto&trim-sd=1&blend-mode=darken&blend=f8f8f8&bg=f8f8f8&auto=format&w=1200&q=68&h=1000", "94": "https://img-va.myshopline.com/image/store/1685266314046/grey10_1800x.jpeg?w=1200&h=1501", "95": "https://static.wixstatic.com/media/d76903_2ed07020dbf04c0c9ed9b50d23e7d20c~mv2.webp/v1/fill/w_670,h_905,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/cover-folia-ceiling.webp", "96": "https://fermliving.com/cdn/shop/files/229822_1104272247_1.png?v=1762178070&width=1000", "97": "https://media.fds.fi/product_image/600/cover-20-2560x1440-1422759.jpg", "98": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuqhDgMhFNhRCP6CAkLTK_vGzHvXVMgkPh9iFazQoFBSdzfbbSd125lOP5&s=10", "99": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVJVQAisMUl7bLAYX9y2BL7PAHhxVYPk-Gezdn34b1LJ154gxW5IEWvk4&s=10", "100": "https://gardeshop.com/cdn/shop/files/1_e4438fd6-9bfb-465d-9bf6-e5153c7dc617.png?v=1721677683&width=1780", "101": "https://cdn.thorcommerce.io/gubi/8cd84a9863d3ba936db766132eac6e0c/10121926_FRT_Vanity+Mirror+3.png?width=1920&format=webp&upscale=false", "102": "https://cdn.thorcommerce.io/gubi/d59efce803ebf90a954bf1e452f0f4ed/10108827_F3Q_Grace_LoungeChair_Dedar_Karakorum_001_Cushion_Dedar_Karakorum_001.png?width=1920&format=webp&upscale=false", "103": "https://cdn.thorcommerce.io/gubi/2bbb5868bad2ceba451dd81ef3c35470/10105751_F3Q_Bohemian_72_Ottoman_Fully_Upholstered_Lupo_Special_Diagonal_Boucle_007.png?width=1920&format=webp&upscale=false", "104": "https://cdn.thorcommerce.io/gubi/d59efce803ebf90a954bf1e452f0f4ed/10108827_F3Q_Grace_LoungeChair_Dedar_Karakorum_001_Cushion_Dedar_Karakorum_001.png?width=1920&format=webp&upscale=false", "105": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSmS9J9MmO-EngY7vMNBuZGVPZEOBjgi0At1Ll4rTnzmTRsM1op", "106": "https://shopharbour.com/cdn/shop/files/NOVATEAKROUNDDININGcopy_800x.png?v=1731180842", "107": "https://content.cylindo.com/api/v2/5075/products/NOVA-11A/frames/1/NOVA-11A.PNG?background=F7F5F2&feature=STONE:TRNAT&feature=FINISH:ALBON", "108": "https://hennepinmade.com/cdn/shop/products/BRU-400-00-01-SLcopy_400x.jpg?v=1626225503", "109": "https://hennepinmade.com/cdn/shop/products/BRU-400-00-01-SLcopy_400x.jpg?v=1626225503", "110": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS04NydJpnPvcgnYMluas1aIW4bQr2BrtudkiL71Ctsgw&s", "111": "https://henrii.com/cdn/shop/files/DSC07523-7.jpg?v=1744588195&width=2000", "112": "https://www.hermanmiller.com/content/dam/hmicom/page_assets/products/eames_executive_chairs/ig_prd_ovw_eames_executive_chairs_05.jpg", "113": "https://houseofleon.com/cdn/shop/files/1216_Packshot_HouseofLeon00287copy_3000x.jpg?v=1770071130", "114": "https://houseofleon.com/cdn/shop/products/charlie-dining-chair-white-oak-kitchen-dining-room-chairs-house-of-leon-393008.jpg?v=1738260074&width=1200", "117": "https://lawsonfenning.com/cdn/shop/files/talbot-picture-light-570-bronze-angle.png?v=1770772091&width=1000", "118": "https://lawsonfenning.com/cdn/shop/files/talbot-picture-light-570-bronze-angle.png?v=1770772091&width=1000", "119": "https://lawsonfenning.com/cdn/shop/files/talbot-picture-light-570-bronze-angle.png?v=1770772091&width=1000", "120": "https://cdn.shopify.com/s/files/1/2299/7239/files/001247680008_893476b2-5ef3-44be-9066-0b9526116192_454x636_crop_center.jpg?v=1725317667?", "121": "https://www.jaipurliving.com/media/catalog/product/B/E/BEZ04.jpg?quality=70&bg-color=255,255,255&fit=bounds&height=800&width=800&canvas=800:800", "122": "https://i.pinimg.com/736x/20/91/78/2091787a07cabd11d33459f9a9c13a2a.jpg", "123": "https://i.pinimg.com/736x/02/c2/37/02c237c8fae2c00a1949083c273821b1.jpg", "124": "https://assets.wfcdn.com/im/92816134/resize-h800-w800%5Ecompr-r85/4103/410329587/Freya+Scandi+Handwoven+Wool+Rug.jpg", "125": "https://www.datocms-assets.com/170258/1775748304-07_kettal_passage_bar-stool_rattan_cam-lateral-a.jpg?w=1065&fit=crop&auto=format&crop=focalpoint&fp-x=0.5&fp-y=0.5", "126": "https://www.kingkoil.com/cdn/shop/files/ML1_b5c3b35a-5c4c-4011-8e17-308892f02bad.jpg?v=1776970457&width=960", "127": "https://www.kingkoil.com/cdn/shop/files/ML1_b5c3b35a-5c4c-4011-8e17-308892f02bad.jpg?v=1776970457&width=960", "128": "https://www.lavivahome.com/wp-content/uploads/2025/05/Flor-de-Bronce_Lirio-Pendant_Brasa_Face-1000x1000.jpg", "129": "https://saltbythecazaproject.com/cdn/shop/files/capullo2025-05-26at11.25.12PM.png?v=1748316531&width=713", "130": "https://lawsonfenning.com/cdn/shop/products/ClearOakGradeDAlpacaBoucleGravel_bd2f9874-34c1-4622-bf99-a17b57bac5d4.png?v=1660596764&width=800", "131": "https://i.pinimg.com/736x/f0/87/83/f08783a961e48873e2a4c4099b044886.jpg", "132": "https://s7d9.scene7.com/is/image/leviton/PFGF2-BZ_02?$500x500$&fmt=webp", "133": "https://www.studioliaigre.com/content/uploads/2017/06/rocco-2.jpg", "134": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTc01x2o8YDRR-p0DbsLcWHf35qDnUXEy6tv3aE4NQJ93AICTcGZFZEkUI&s=10", "135": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKgVTgSDiCspxpIhhYLf8AfkOpmcSO20en1H622TN3sa5-6aqtgM42EEU&s=10", "136": "https://dam.louispoulsen.dk/DigizuiteCore/LegacyService/api/assetstream/61428/50422.webp?timestamp=2026-03-17T12%253A43%253A26.3927021&height=1400&width=1400&fit=crop&quality=90&doneby=ImageResizerUtil", "137": "https://www.luceplan.com/wp-content/uploads/Still_1920x1920_Flia_180_complete-1-1024x1024.webp", "138": "https://www.luluandgeorgia.com/cdn/shop/files/HansonSideboard_Natural__A0658347_Product_2529.jpg?v=1755107657&width=900w", "139": "https://www.luluandgeorgia.com/cdn/shop/files/Lulu-and-Georgia_CRA07_Product.jpg?v=1757492417&width=900w", "140": "https://www.luluandgeorgia.com/cdn/shop/files/Lulu-and-Georgia_ApelOutdoorSideTable_Ivory_Round_A0661923_1958_Product_d7f385e8-eea5-4336-b16f-81aa721b92f7.jpg?v=1770668718&width=900w", "141": "https://i.pinimg.com/736x/44/91/e6/4491e67f27f31d19875c73c9d876c813.jpg", "142": "https://marcphillipsrugs.com/media/catalog/product/k/i/kilim_150_s105492_9_10x13_5_.jpg", "143": "https://marcphillipsrugs.com/media/catalog/product/y/a/yaqatoot_kilim_4m07_wool_s132697_1x1_q.jpg", "144": "https://www.marset.com/wp-content/uploads/lamparas/funiculi/MARSET_HR_FUNICULI-A-SCREEN_WHITE-1200x1200.jpg", "145": "https://marzdesigns.com/cdn/shop/files/terra-1-articulating-spot-lightmarz-designsfogbrass-540887.jpg?v=1747637276", "146": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQGQfTh3de4rtMlgAuYaujP9aJk-ZmMi_lFq8fs89tFaVa9GoLc", "147": "https://mmaassaa.com/wp-content/uploads/2021/11/Screenshot-at-Nov-10-14-06-25.png", "148": "https://i.pinimg.com/736x/e7/f0/cf/e7f0cf5962c617de948c3dbb9c73d110.jpg", "149": "https://i.pinimg.com/736x/2f/3a/c7/2f3ac77959d192f4f610490b49e36be7.jpg", "150": "https://i.pinimg.com/736x/34/49/51/344951accf1049842651b7a7992f3e1a.jpg", "151": "https://i.pinimg.com/736x/43/08/0e/43080e4b10cbc9992d6754bf97fa7f41.jpg", "152": "https://i.pinimg.com/736x/a0/50/39/a050397cc2bf4bf63c49af048bf63fc8.jpg", "153": "https://i.pinimg.com/736x/95/68/97/956897cd5cd557bb48fec122de948b9c.jpg", "154": "https://i.pinimg.com/736x/2e/26/ad/2e26ad5dfac0eb45b63ae1ecf99bc280.jpg", "156": "https://i.pinimg.com/736x/df/75/74/df7574e7d74ab184be2c97cb89798cde.jpg", "157": "https://modernmetier.com/cdn/shop/files/FrameOWMfronton.png?v=1776360380&width=950", "158": "https://www.molteni.it/uploads/media/Augusto_001_HR.jpg", "159": "https://www.monde-singulier.com/_next/image?url=https%3A%2F%2Fd39auaslmaxlzp.cloudfront.net%2Fproducts%2Falcocer%2Falcocer---antica-sconce%2Fohla_alcocer_anticasconce_00.png&w=1200&q=90", "160": "https://www.monde-singulier.com/_next/image?url=https%3A%2F%2Fd39auaslmaxlzp.cloudfront.net%2Fproducts%2Falcocer%2Falcocer---antica-single-pendant%2Fohla_alcocer_anticasinglependant_00.png&w=1200&q=90", "161": "https://i.pinimg.com/736x/15/38/14/153814e250e778ca0a4e380d1362da60.jpg", "162": "https://i.pinimg.com/736x/15/38/14/153814e250e778ca0a4e380d1362da60.jpg", "164": "https://nanimarquina.com/cdn/shop/files/tres_-_vegetalRUG_1_1100x.jpg?v=1764854777", "165": "https://nataliepage.com/cdn/shop/files/N-PAGE_FUNNEL-PENDANT_XL_MUD_NO_CHAIN.jpg?v=1726072010&width=990", "166": "https://www.nemolighting.com/usa/wp-content/uploads/sites/3/2019/09/AVP_dx_blu-1280x1536.jpg", "167": "https://nilufar.com/wp-content/uploads/2025/02/5770_01-1200x1800.webp", "168": "https://nordicknots.centracdn.net/client/dynamic/images/380_598e684aba-380_31cb7bda9d-zero2-san-pp-original-1600.jpg", "169": "https://nordicknots.centracdn.net/client/dynamic/images/461_873602fda5-hand-bei-pp-1600.jpg", "170": "https://onea.dk/app/uploads/2025/04/ONEA_Storm-Medium-Sun-scaled-aspect-ratio-1-1.15-1-768x883.jpg", "171": "https://onea.dk/app/uploads/2025/04/ONEA_Storm-Medium-Sun-scaled-aspect-ratio-1-1.15-1-1335x1536.jpg", "172": "https://i.pinimg.com/736x/2f/3a/c7/2f3ac77959d192f4f610490b49e36be7.jpg", "173": "https://i.pinimg.com/736x/2f/3a/c7/2f3ac77959d192f4f610490b49e36be7.jpg", "174": "https://pelledesigns.com/wp-content/uploads/2023/05/PELLE-lure-radiata-sprig-1-1.jpg", "175": "https://static.pierrefrey.com/uploads/product/packshots/_furnitures/066bbb0a-a1c0-48e0-8ac3-cc8464d3e150/NpKtUZ8eo3pWryt5nJVJ_760x570_webp.webp", "176": "https://s3.poliform.it/2025/07/poliform-outdoor-poltrone-magnolia-lifestyle-8-1.jpg", "177": "https://i.pinimg.com/736x/5a/42/d1/5a42d18a84d6c861ca69584dd019f706.jpg", "178": "https://s3.poliform.it/2025/09/poliform-accessori-lampade-Arthur.jpg", "179": "https://s3.poliform.it/2025/06/poliform-armchair-ketch-outdoor-lifestyle-05.jpg", "180": "https://s3.poliform.it/2025/09/poliform-sofas-divanimodulari-bristol-lifestyle-29.jpg", "181": "https://s3.poliform.it/2025/06/poliform-sedie-magnolia-outdoor-lifestyle-3.jpg", "182": "https://s3.poliform.it/2025/09/poliform-accessori-lampade-Helga.jpg", "183": "https://s3.poliform.it/2025/06/poliform-sedie-magnolia-outdoor-lifestyle-9.jpg", "184": "https://cdn.prod.website-files.com/628ecd90da6f28a237f79656/64758e51b645042fab2ec2dc_petal-hs.webp", "185": "https://sofatica.com/cdn/shop/files/Sofatica_-_2-Seater_White.jpg?v=1771581298&width=1600", "186": "https://media.restorationhardware.com/is/image/rhis/prod6371041_E2619922_F_RHR?&$PDP-IS-2000$", "187": "https://media.restorationhardware.com/is/image/rhis/prod610053?&$PDP-IS-2000$", "188": "https://www.rollandhill.com/cdn/shop/files/Petal_SoftSilver_36337_8baa448a-dca5-4a3e-85bc-7f818d597930.jpg?v=1762871468&width=1600", "189": "https://www.santacole.com/wp-content/uploads/2026/05/Duo-negro-ON-SantaCole-EnricBadrinas-2022-R25-2-x2400-1200x1200.jpg", "190": "https://www.santacole.com/wp-content/uploads/2026/05/Basica-Minima-Bateria-Cartulina-ON-Enric-Badrinas-Santa-Cole-2021-BMBTA01-30-RET-R25-SKU-x2400-1200x1200.jpg", "191": "https://www.santacole.com/wp-content/uploads/2026/05/Moragas-sapeli-ON-MORTA01-R25-2-x2400-1200x1200.jpg", "192": "https://santabarbaradesigns.com/wp-content/uploads/2017/04/SBD-Current-Trends-SBU-20.jpg", "193": "https://santabarbaradesigns.com/wp-content/uploads/2017/04/SBD-Current-Trends-SBU-20.jpg", "194": "https://i.pinimg.com/736x/15/38/14/153814e250e778ca0a4e380d1362da60.jpg", "198": "https://static.wixstatic.com/media/6d6935_d1f94b42207a429a9a44f2275af2573c~mv2.jpg/v1/fill/w_551,h_551,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/6d6935_d1f94b42207a429a9a44f2275af2573c~mv2.jpg", "199": "https://spartan-shop.com/cdn/shop/products/Spartan_Shop_Lambert_Fils_Parc_03_2048x2048.jpg?v=1649891066", "200": "https://stahlandband.com/wp-content/uploads/2024/12/STRICT-BAR-STOOL-2.png", "201": "https://albercasaqua.com/wp-content/uploads/2016/05/chaise-deep-1.jpg", "202": "https://studiotwentyseven.com/wp-content/uploads/2025/05/STUDIOTWENTYSEVEN_Glass-001-Coffee-Table_Clive-Lonstein_.webp", "203": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSi5Eb899u6zScHtD1wEXv8Pyr2ib7tnVFEjlxHqgf5l0Lldfbo", "204": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRy4y5o6MXQ2QpLrV0nRjnTFjjaPmubpPAlPfvWI9vSQ&s", "207": "https://www.the-citizenry.com/cdn/shop/files/AvonDresser_Natural.jpg?format=webp&v=1756159156&width=800", "208": "https://theexpert-production.b-cdn.net/view_usp_sharing_0ac5c12ac7.jpeg?width=640", "209": "https://theexpert-production.b-cdn.net/view_usp_sharing_145e554a01.png?width=640", "210": "https://theinvisiblecollection.com/wp-content/smush-webp/2021/12/InvisibleCollection_GalerieMCDE_Double-Sloping-Block-Wall-Lamp_DBA109_2.jpg.webp", "211": "https://theinvisiblecollection.com/wp-content/smush-webp/2021/04/InvisibleCollection_GalerieMCDE_Simple-Sloping-Block-Wall-Lamp_SBA108_2.jpg.webp", "212": "https://i.pinimg.com/736x/82/97/ee/8297ee1d3afc8569c9eecb12dda4bc26.jpg", "213": "https://trnk-nyc.com/cdn/shop/files/ravine-ceiling-mount-RVC-440-44-5-DF-TO.jpg?v=1745338610&width=990", "214": "https://trnk-nyc.com/cdn/shop/files/plinth-tall-7020130.jpg?v=1771925698&width=990", "215": "https://www.txt-ure.shop/cdn/shop/files/IMG_9435.jpg?v=1774055810&width=1900", "216": "https://cms-public.vibia.com/eproject/preconfig/5031/61ea70b465c3174b99f0d34c/slider.png", "217": "https://virginiasin.com/cdn/shop/files/LT-FLMNT-SHAN-BONE-2_1200x.jpg?v=1769787963", "218": "https://gardeshop.com/cdn/shop/files/8cb3d989afc6f5489208ccb903e6dd177c0c57e8-3730x2487.webp?v=1740078046&width=2000", "219": "https://cdn.sanity.io/images/izl0deax/production/975280f78695853d34b3e7e76803f8d5e5c555d7-3385x2257.jpg?w=2500&fm=webp&q=92&fit=crop", "220": "https://assets.weimgs.com/weimgs/rk/images/wcm/products/202623/0023/concrete-pedestal-indoor-outdoor-round-side-table-18-24-z.jpg", "221": "https://i.pinimg.com/736x/a3/c4/ab/a3c4ab0f69fbc8d052a2fed3ddf514d9.jpg", "222": "https://i.pinimg.com/736x/54/86/2e/54862e083d71ec8443baad93f3f34d84.jpg", "223": "https://i.pinimg.com/736x/ca/58/7d/ca587d35ffa33438d8410722b339679f.jpg", "224": "https://i.pinimg.com/736x/f2/5b/62/f25b62e61e2dc90c78c12796d7df5c6f.jpg", "225": "https://i.pinimg.com/736x/20/91/78/2091787a07cabd11d33459f9a9c13a2a.jpg", "226": "https://i.pinimg.com/736x/1e/f6/c4/1ef6c4bf6c385e9ca2edd3756b1b489d.jpg", "227": "https://i.pinimg.com/736x/d9/ac/21/d9ac214a7d4ca6f5a869a260b4248599.jpg", "228": "https://i.pinimg.com/736x/f1/e3/87/f1e38703c2cfdcb91c928bcf0c110a8e.jpg", "229": "https://i.pinimg.com/736x/d0/e6/94/d0e694408afbbf5ea4202030d6d8a8ac.jpg", "230": "https://i.pinimg.com/736x/5e/93/62/5e9362e714e2fb483b7bc372edbfa493.jpg", "231": "https://assets.wsimgs.com/wsimgs/ab/images/dp/wcm/202604/0020/img277z.jpg", "233": "https://i.pinimg.com/736x/be/20/c9/be20c9f0005fb664d200db3cac00373b.jpg", "235": "https://i.pinimg.com/1200x/55/6d/f4/556df41d3eb6e022f652d57fe77a709d.jpg", "236": "https://i.pinimg.com/webp/736x/b0/8c/49/b08c4985a1cc1fbd221f2482c103300a.webp", "237": "https://i.pinimg.com/736x/9b/8b/d7/9b8bd7ddfb2f21fadb545dcf002febd0.jpg", "239": "https://i.pinimg.com/736x/82/97/ee/8297ee1d3afc8569c9eecb12dda4bc26.jpg", "246": "https://i.pinimg.com/736x/38/ec/dc/38ecdc125a8152bfaa89071f6622defd.jpg", "247": "https://static.zarahome.net//assets/public/8689/b87f/fe504544a3cc/93c164182d32/46166106052-a7/46166106052-a7.jpg?ts=1770296051929&f=auto&w=819", "248": "https://i.pinimg.com/736x/15/38/14/153814e250e778ca0a4e380d1362da60.jpg", "249": "https://i.pinimg.com/736x/a8/b4/29/a8b429d88f214385c6e471782fe22fe0.jpg", "250": "https://houseofleon.com/cdn/shop/products/charlie-dining-chair-white-oak-kitchen-dining-room-chairs-house-of-leon-393008_3000x.jpg?v=1738260074", "253": "https://i.pinimg.com/736x/8f/e2/07/8fe207e229f25f1a7bcd9970dbe5b438.jpg", "254": "https://i.pinimg.com/736x/ae/1a/87/ae1a877ee746f29af1a6f1cef9051c00.jpg", "255": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSi5Eb899u6zScHtD1wEXv8Pyr2ib7tnVFEjlxHqgf5l0Lldfbo"};
+
+const AREAS=["01 - MAIN ENTRANCE", "02 - COURTYARD", "03 - HOME OFFICE", "04 - GREAT ROOM", "05 - DINING ROOM", "06 - KITCHEN", "07 - FAMILY ROOM", "08 - GAMES ROOM", "09 - DINING PAVILLION", "10 - POOL PAVILLION", "11 - POOL AREA", "12 - MASSAGE ROOM", "13 - ROOFTOP", "14 - CINEMA", "15 - MAIN BEDROOM", "16 - MAIN BEDROOM TERRACE", "17 - BEDROOM 02", "18 - BEDROOM 03", "19 - BUNK ROOM", "20 - BEDROOM 05", "21 - BEDROOM 06", "22 - HALLWAY", "23 - MAIN POWDER", "24 - CINEMA POWDER", "25 - SPA POWDER", "26 - POOL POWDER", "27 - FIREPIT", "28 - LINENS", "29 - DECORATIVE", "30 - TURNKEY", "31 - LANDSCAPE", "32 - WINDOWS TREATMENT", "33 - ELECTRONICS", "34 - LIGHTING", "35 - OTHER EXPENSES", "36 - FULL CARGO SHIPPING"];
+
+const areaTotals={"01 - MAIN ENTRANCE": {"count": 4, "total": 25891.08}, "02 - COURTYARD": {"count": 5, "total": 30596.08}, "03 - HOME OFFICE": {"count": 9, "total": 70150.35}, "04 - GREAT ROOM": {"count": 14, "total": 251172.23}, "05 - DINING ROOM": {"count": 4, "total": 140202.49}, "06 - KITCHEN": {"count": 3, "total": 51924.39}, "07 - FAMILY ROOM": {"count": 8, "total": 67854.97}, "08 - GAMES ROOM": {"count": 4, "total": 71499.97}, "09 - DINING PAVILLION": {"count": 3, "total": 185996.72}, "10 - POOL PAVILLION": {"count": 9, "total": 74047.3}, "11 - POOL AREA": {"count": 6, "total": 80315.54}, "12 - MASSAGE ROOM": {"count": 5, "total": 26179.0}, "13 - ROOFTOP": {"count": 3, "total": 21653.6}, "14 - CINEMA": {"count": 7, "total": 138004.72}, "15 - MAIN BEDROOM": {"count": 34, "total": 188552.84}, "16 - MAIN BEDROOM TERRACE": {"count": 4, "total": 22616.22}, "17 - BEDROOM 02": {"count": 14, "total": 72103.79}, "18 - BEDROOM 03": {"count": 14, "total": 68398.26}, "19 - BUNK ROOM": {"count": 13, "total": 50282.38}, "20 - BEDROOM 05": {"count": 19, "total": 60597.21}, "21 - BEDROOM 06": {"count": 17, "total": 127894.02}, "22 - HALLWAY": {"count": 4, "total": 26711.26}, "23 - MAIN POWDER": {"count": 6, "total": 27206.73}, "24 - CINEMA POWDER": {"count": 3, "total": 4304.18}, "25 - SPA POWDER": {"count": 2, "total": 29210.89}, "26 - POOL POWDER": {"count": 3, "total": 9537.63}, "27 - FIREPIT": {"count": 1, "total": 28127.45}, "28 - LINENS": {"count": 3, "total": 96236.15}, "29 - DECORATIVE": {"count": 5, "total": 131276.99}, "30 - TURNKEY": {"count": 7, "total": 150856.21}, "31 - LANDSCAPE": {"count": 2, "total": 74529.86}, "32 - WINDOWS TREATMENT": {"count": 3, "total": 272715.38}, "33 - ELECTRONICS": {"count": 3, "total": 32369.29}, "34 - LIGHTING": {"count": 8, "total": 37651.77}, "35 - OTHER EXPENSES": {"count": 5, "total": 63686.94}, "36 - FULL CARGO SHIPPING": {"count": 2, "total": 11506.42}};
+
+
+const ITEMS=RAW.map(r=>{const o=Object.fromEntries(COLS.map((k,i)=>[k,r[i]]));o.img=IMGS[o.id]||'';return o;});
+const VE_COLS=['id','name','brand','lt','area','unit','qty','retail','add','sub','iva','img'];
+const VE_RAW=[
+[35,'Akari 50en Pendant','Noguchi Shop',0,'03 - HOME OFFICE','Pc',1,500.0,424.27,924.27,1072.15,'https://shop.noguchi.org/cdn/shop/products/50EN-on_2048x.jpg?v=1567984366'],
+[36,'Portola Pool Table','Pottery Barn',0,'08 - GAMES ROOM','Pc',1,7999.0,3657.25,11656.25,13521.25,'https://assets.pbimgs.com/pbimgs/rk/images/dp/wcm/202609/0212/portola-pool-table-2-xl.jpg'],
+[42,'Bistra Dining Armchair','GUBI',0,'20 - BEDROOM 05','Pc',1,1099.0,502.48,1601.48,1857.72,'https://cdn.thorcommerce.io/gubi/792c72d9dc8777117a5de3ce3aee9342/10141589_F3Q_Bistra+Dining+Armchair_Natural+Rattan_Upholstered_GUBI%2C+Fustagno+002.png?width=1080&format=webp&upscale=false'],
+[83,'Catifa Rug','CATIFA',0,'14 - CINEMA','Pc',1,7420.29,25.23,7445.52,8636.8,'https://www.catifa.mx/web/image/product.product/1733/image_1024/CATIFA%20Alfombra%20RASURADA%20I%20M%20%28917%20Bone%29?unique=4a5ff9b'],
+[148,'Mirto Outdoor Chair','B&B ITALIA',0,'09 - DINING PAVILLION','Pc',14,39790.24,4127.84,43918.08,50944.97,'https://www.bebitalia.com/media/catalog/product/S/l/Slider_0_123_outdoor_chair_Mirto-Outdoor_02.jpg?width=1200'],
+[167,'Bruce Baby','Volker Haug Studio',0,'08 - GAMES ROOM','Pc',2,5850.0,5168.0,11018.0,12780.88,'https://cdn.sanity.io/images/izl0deax/production/0ade12338684ecd9754a6ddedd6878acd0e04a03-3000x2000.jpg?w=2500&fm=webp&q=92&fit=crop'],
+[183,'Tibbo Armchair','DEDON',0,'16 - MAIN BEDROOM TERRACE','Pc',2,4000.0,414.96,4414.96,5121.35,'https://www.dedon.de/-/media/product-catalog/products/furnitures/tibbo/01-kollektionsbilder/2021/DEDON-Tibbo-Armchair-glan-drift.jpg?rx=335&ry=0&rw=1248&rh=1266&mw=1248&hash=610A94A1150CC69635EBE99723CF8441'],
+[198,'72sp Sconce','Bocci/ Diez Company',0,'21 - BEDROOM 06','Pc',2,1950.0,202.29,2152.29,2496.66,'https://assets.bocci.com/site/photography/Products/series-73/Wall-Ceiling/_2160x2880_crop_center-center_82_line/73sp-Clear-Side-On.jpg.webp'],
+[201,'Pool Loungers','Soma Lounger',0,'11 - POOL AREA','Pc',4,7912.0,26.9,7938.9,9209.12,'']
+];
+const VE_MAP={};VE_RAW.forEach(r=>{const o={};VE_COLS.forEach((k,i)=>o[k]=r[i]);VE_MAP[o.id]=o;});
+
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+let currentArea='', currentView='table', filtered=[...ITEMS], lbItems=[], lbIdx=0;
+const reviews={};
+const veApplied={};
+/*__REVIEWS__*/
+if(typeof __SAVED_REVIEWS__!=='undefined'){Object.assign(reviews,__SAVED_REVIEWS__);}
+if(typeof __SAVED_VE__!=='undefined'){Object.assign(veApplied,__SAVED_VE__);}
+
+
+// ===== FIREBASE CLOUD SYNC =====
+// This saves all client review + value engineering decisions into Firestore.
+const firebaseConfig = {
+  apiKey: "AIzaSyCe_SfbajCKa4GFgDH8RxhrXrSfv8P2s7M",
+  authDomain: "id-hood-dashboard.firebaseapp.com",
+  projectId: "id-hood-dashboard",
+  storageBucket: "id-hood-dashboard.firebasestorage.app",
+  messagingSenderId: "768576254672",
+  appId: "1:768576254672:web:140ff9ed45d462cc94a4d5",
+  measurementId: "G-MGBFGQKTN7"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db=firebase.firestore();
+const STATE_DOC=db.collection('dashboards').doc('hood_maravilla54');
+let cloudReady=false, cloudSaveTimer=null;
+
+function replaceObject(target,source){
+  Object.keys(target).forEach(k=>delete target[k]);
+  Object.assign(target,source||{});
+}
+function cloudStatus(text,bad=false){
+  let el=document.getElementById('cloud-status');
+  if(!el){
+    el=document.createElement('div');
+    el.id='cloud-status';
+    el.style.cssText='position:fixed;right:12px;bottom:10px;z-index:9999;padding:6px 10px;border-radius:2px;font-family:DM Mono,monospace;font-size:9px;letter-spacing:.06em;background:rgba(26,23,20,.88);color:#faf7f2;border:1px solid rgba(255,255,255,.14);box-shadow:0 4px 18px rgba(0,0,0,.18)';
+    document.body.appendChild(el);
+  }
+  el.textContent=text;
+  el.style.background=bad?'rgba(138,32,32,.92)':'rgba(26,23,20,.88)';
+}
+function refreshDashboardAfterCloud(){
+  recomputeTotals();
+  applyFilters();
+  updateRevBar();
+  if(document.getElementById('lb')&&document.getElementById('lb').classList.contains('open'))showLb();
+}
+function startCloudSync(){
+  cloudStatus('Cloud: connecting...');
+  STATE_DOC.onSnapshot(snap=>{
+    const data=snap.exists ? (snap.data()||{}) : {};
+    replaceObject(reviews,data.reviews||{});
+    replaceObject(veApplied,data.veApplied||{});
+    cloudReady=true;
+    refreshDashboardAfterCloud();
+    cloudStatus('Cloud: synced');
+  },err=>{
+    console.error('Cloud sync error:',err);
+    cloudStatus('Cloud: error / check Firestore',true);
+  });
+}
+function saveToCloud(){
+  if(!cloudReady)return;
+  clearTimeout(cloudSaveTimer);
+  cloudStatus('Cloud: saving...');
+  cloudSaveTimer=setTimeout(()=>{
+    STATE_DOC.set({
+      reviews:{...reviews},
+      veApplied:{...veApplied},
+      updatedAt:firebase.firestore.FieldValue.serverTimestamp(),
+      updatedAtLocal:new Date().toISOString()
+    },{merge:true}).then(()=>{
+      cloudStatus('Cloud: saved');
+    }).catch(err=>{
+      console.error('Cloud save error:',err);
+      cloudStatus('Cloud: save failed',true);
+    });
+  },350);
+}
+// ===== END FIREBASE CLOUD SYNC =====
+
+
+function getDisplay(item){
+  if(veApplied[item.id]&&VE_MAP[item.id]){
+    const v=VE_MAP[item.id];
+    return {id:item.id,name:v.name,brand:v.brand,lt:v.lt||item.lt,area:item.area,unit:v.unit,qty:v.qty,retail:v.retail,add:v.add,sub:v.sub,iva:v.iva,type:item.type,comments:item.comments,discount:0,img:v.img||item.img,_ve:true};
+  }
+  return item;
+}
+function maxVESavings(){
+  let s=0;
+  Object.keys(VE_MAP).forEach(id=>{
+    const orig=ITEMS.find(i=>i.id==id);
+    if(orig)s+=(orig.iva-VE_MAP[id].iva);
+  });
+  return s;
+}
+function currentVESavings(){
+  let s=0;
+  Object.keys(veApplied).forEach(id=>{
+    if(!veApplied[id])return;
+    const orig=ITEMS.find(i=>i.id==+id);
+    const v=VE_MAP[id];
+    if(orig&&v)s+=(orig.iva-v.iva);
+  });
+  return s;
+}
+function toggleVE(itemId){
+  if(veApplied[itemId])delete veApplied[itemId];
+  else veApplied[itemId]=true;
+  recomputeTotals();
+  applyFilters();
+  if(document.getElementById('lb').classList.contains('open'))showLb();
+  saveToCloud();
+}
+function clearAllVE(){
+  if(!confirm('Revert all Value Engineering replacements to originals?'))return;
+  Object.keys(veApplied).forEach(k=>delete veApplied[k]);
+  recomputeTotals();applyFilters();
+  saveToCloud();
+}
+function scrollToVE(){
+  document.getElementById('search').value='';
+  document.getElementById('type-filter').value='';
+  currentArea='';
+  document.getElementById('area-banner').classList.remove('show');
+  document.getElementById('area-all-btn').classList.add('active');
+  document.querySelectorAll('.area-item').forEach(el=>el.classList.remove('active'));
+  document.getElementById('th-area').style.display='';
+  document.getElementById('sort-sel').value='id';
+  applyFilters();
+  setTimeout(()=>{
+    const first=document.querySelector('.ve-tag');
+    if(first)first.scrollIntoView({block:'center',behavior:'smooth'});
+  },80);
+}
+function recomputeTotals(){
+  // Sidebar area totals
+  const at={};
+  ITEMS.forEach(i=>{const d=getDisplay(i);if(!at[d.area])at[d.area]={count:0,total:0};at[d.area].count++;at[d.area].total+=d.iva;});
+  Object.keys(areaTotals).forEach(k=>delete areaTotals[k]);
+  Object.assign(areaTotals,at);
+  // Re-render sidebar list values
+  AREAS.forEach(a=>{
+    const sid='ai_'+a.replace(/[^a-z0-9]/gi,'_');
+    const el=document.getElementById(sid);
+    if(el&&at[a]){
+      el.querySelector('.atot').textContent=fmt(at[a].total);
+      el.querySelector('.ac').textContent=at[a].count+' item'+(at[a].count!==1?'s':'');
+    }
+  });
+  // Sum total
+  const sumAB=ITEMS.reduce((s,i)=>s+getDisplay(i).iva,0);
+  // Sidebar all-areas total
+  const allBtn=document.getElementById('area-all-btn');
+  if(allBtn)allBtn.querySelector('.atot').textContent=fmt(sumAB);
+  // Sidebar footer
+  // Procurement fee: FIJO en $561,295 (no escala con VE — monto cerrado)
+  // Total incl. IVA = Sum (a+b) + Procurement fee
+  // Contingencias = 3% de Sum (a+b)
+  const fee=561295, totIva=sumAB+fee, cont=sumAB*0.03, grand=totIva+cont;
+  const fEls=document.querySelectorAll('.sb-footer .sf-val');
+  if(fEls.length>=5){
+    fEls[0].textContent=fmt(sumAB);
+    fEls[1].textContent=fmt(fee);
+    fEls[2].textContent=fmt(totIva);
+    fEls[3].textContent='+ '+fmt(cont);
+    fEls[4].textContent=fmt(grand);
+  }
+  // Header total
+  const hdrTv=document.querySelector('.hdr-right .tv');
+  if(hdrTv)hdrTv.textContent=fmt(grand);
+  // Area banner (if visible)
+  if(currentArea&&at[currentArea]){
+    document.getElementById('ab-stats').textContent=' · '+at[currentArea].count+' items · '+fmt(at[currentArea].total);
+  }
+  // VE KPI + banner
+  const sv=currentVESavings(), mx=maxVESavings();
+  const n=Object.keys(veApplied).filter(k=>veApplied[k]).length;
+  const tot=Object.keys(VE_MAP).length;
+  const veVal=document.getElementById('kpi-ve-val');
+  const veSub=document.getElementById('kpi-ve-sub');
+  if(veVal)veVal.textContent=fmt(sv);
+  if(veSub)veSub.textContent=n+' of '+tot+' · max '+fmt(mx);
+  const veBanner=document.getElementById('ve-banner');
+  if(veBanner){
+    veBanner.classList.toggle('show',n>0);
+    document.getElementById('ve-banner-applied').textContent=n+' applied of '+tot+' available';
+    document.getElementById('ve-banner-savings').textContent='Savings: '+fmt(sv)+' of '+fmt(mx)+' max';
+  }
+}
+
+function rvClass(v){return v==='approved'?'cr-approved':v==='alternative'?'cr-alternative':v==='denied'?'cr-denied':'';}
+
+function setReview(itemId,val,evt){
+  if(evt)evt.stopPropagation();
+  if(val==='')delete reviews[itemId];else reviews[itemId]=val;
+  const sel=document.getElementById('cr-'+itemId);
+  if(sel){sel.value=val;sel.className='cr-sel '+rvClass(val);}
+  updateRevBar();
+  saveToCloud();
+}
+function updateRevBar(){
+  const vals=Object.values(reviews);
+  document.getElementById('rb-app-n').textContent=vals.filter(v=>v==='approved').length;
+  document.getElementById('rb-alt-n').textContent=vals.filter(v=>v==='alternative').length;
+  document.getElementById('rb-den-n').textContent=vals.filter(v=>v==='denied').length;
+  const tot=vals.length;
+  document.getElementById('rev-bar').classList.toggle('show',tot>0);
+}
+function resetReview(){
+  if(!confirm('Reset all client review selections?'))return;
+  Object.keys(reviews).forEach(k=>delete reviews[k]);
+  document.querySelectorAll('.cr-sel').forEach(s=>{s.value='';s.className='cr-sel';});
+  updateRevBar();
+  saveToCloud();
+}
+function exportReview(){
+  let html=document.documentElement.outerHTML;
+  const reviewData='const __SAVED_REVIEWS__='+JSON.stringify(reviews)+';\nconst __SAVED_VE__='+JSON.stringify(veApplied)+';';
+  html=html.replace(/const __SAVED_REVIEWS__=\{[^}]*\};\n?/g,'');
+  html=html.replace(/const __SAVED_VE__=\{[^}]*\};\n?/g,'');
+  html=html.replace('/*__REVIEWS__*/','/*__REVIEWS__*/\n'+reviewData);
+  const blob=new Blob([html],{type:'text/html'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  const dt=new Date().toISOString().slice(0,10);
+  const nVE=Object.keys(veApplied).filter(k=>veApplied[k]).length;
+  a.download='HOOD_MARAVILLA54_review_'+dt+'_'+Object.keys(reviews).length+'r'+(nVE?'_'+nVE+'VE':'')+'.html';
+  a.click();
+}
+
+function buildSidebar(){
+  document.getElementById('area-list').innerHTML=AREAS.map(a=>{
+    const d=areaTotals[a];
+    const sid='ai_'+a.replace(/[^a-z0-9]/gi,'_');
+    return `<div class="area-item" id="${sid}" onclick="selectArea('${a.replace(/'/g,"\\'")}')">
+      <div><div class="an">${a}</div><div class="ac">${d.count} item${d.count!==1?'s':''}</div></div>
+      <div class="atot">${fmt(d.total)}</div></div>`;
+  }).join('');
+}
+
+function selectArea(a){
+  currentArea=a;
+  document.getElementById('search').value='';
+  document.getElementById('type-filter').value='';
+  document.getElementById('sort-sel').value='id';
+  document.getElementById('area-all-btn').classList.remove('active');
+  document.querySelectorAll('.area-item').forEach(el=>el.classList.remove('active'));
+  const banner=document.getElementById('area-banner');
+  const thArea=document.getElementById('th-area');
+  if(a){
+    banner.classList.add('show');
+    document.getElementById('ab-name').textContent=a;
+    const d=areaTotals[a];
+    if(d)document.getElementById('ab-stats').textContent=' · '+d.count+' items · '+fmt(d.total);
+    thArea.style.display='none';
+    const sid='ai_'+a.replace(/[^a-z0-9]/gi,'_');
+    const el=document.getElementById(sid);
+    if(el){el.classList.add('active');el.scrollIntoView({block:'nearest',behavior:'smooth'});}
+  } else {
+    banner.classList.remove('show');
+    document.getElementById('area-all-btn').classList.add('active');
+    thArea.style.display='';
+  }
+  applyFilters();
+}
+
+function sbSearch(q){
+  document.getElementById('search').value=q;
+  currentArea='';
+  document.getElementById('area-all-btn').classList.add('active');
+  document.querySelectorAll('.area-item').forEach(el=>el.classList.remove('active'));
+  document.getElementById('area-banner').classList.remove('show');
+  document.getElementById('th-area').style.display='';
+  applyFilters();
+}
+
+function applyFilters(){
+  const q=document.getElementById('search').value.toLowerCase();
+  const typ=document.getElementById('type-filter').value;
+  const sort=document.getElementById('sort-sel').value;
+  let items=[...ITEMS];
+  if(currentArea)items=items.filter(i=>i.area===currentArea);
+  if(q)items=items.filter(i=>i.name.toLowerCase().includes(q)||i.brand.toLowerCase().includes(q));
+  if(typ)items=items.filter(i=>i.type===typ);
+  if(sort==='iva_desc')items.sort((a,b)=>getDisplay(b).iva-getDisplay(a).iva);
+  else if(sort==='iva_asc')items.sort((a,b)=>getDisplay(a).iva-getDisplay(b).iva);
+  else if(sort==='lt_desc')items.sort((a,b)=>getDisplay(b).lt-getDisplay(a).lt);
+  else if(sort==='name')items.sort((a,b)=>getDisplay(a).name.localeCompare(getDisplay(b).name));
+  else if(sort==='disc')items.sort((a,b)=>b.discount-a.discount);
+  else items.sort((a,b)=>a.id-b.id);
+  filtered=items;
+  document.getElementById('rc').textContent=items.length+' items · '+fmt(items.reduce((s,i)=>s+getDisplay(i).iva,0));
+  if(currentView==='table')renderTable();
+  else if(currentView==='priorities')renderPrio();
+  else if(currentView==='ve')renderVE();
+}
+
+function sortBy(col){
+  const s=document.getElementById('sort-sel');
+  if(col==='iva')s.value='iva_desc';
+  else if(col==='lt')s.value='lt_desc';
+  else if(col==='name')s.value='name';
+  else s.value='id';
+  applyFilters();
+}
+
+function setView(v){
+  currentView=v;
+  document.getElementById('view-table').style.display=v==='table'?'':'none';
+  document.getElementById('view-prio').style.display=v==='priorities'?'':'none';
+  document.getElementById('view-ve').style.display=v==='ve'?'':'none';
+  document.getElementById('btn-table').classList.toggle('active',v==='table');
+  document.getElementById('btn-prio').classList.toggle('active',v==='priorities');
+  document.getElementById('btn-ve').classList.toggle('active',v==='ve');
+  applyFilters();
+}
+
+function renderTable(){
+  const tbody=document.getElementById('tbl-body');
+  const empty=document.getElementById('empty-msg');
+  if(!filtered.length){tbody.innerHTML='';empty.style.display='';return;}
+  empty.style.display='none';
+  const hideArea=!!currentArea;
+  const typeLabel={N:'SCOPE APPROVED',P:'PRIORITY',A:'ALLOWANCE'};
+  const typeClass={N:'bN',P:'bP',A:'bA'};
+  tbody.innerHTML=filtered.map((item,idx)=>{
+    const d=getDisplay(item);
+    const hasVE=!!VE_MAP[item.id];
+    const veOn=!!veApplied[item.id];
+    const imgCell=d.img
+      ?`<img class="img-th" src="${d.img}" alt="" loading="lazy" onerror="this.style.display='none'">`
+      :`<div class="no-img">🪑</div>`;
+    const bClass=typeClass[item.type]||'bN';
+    const db=d.discount?`<span class="db">-${d.discount}%</span>`:'';
+    const veTag=hasVE?`<span class="ve-tag${veOn?' applied':''}" title="${veOn?'VE replacement applied':'Value Engineering alternative available'}">${veOn?'VE ON':'VE'}</span>`:'';
+    const areaCell=hideArea?'':`<td class="tp">${item.area}</td>`;
+    const rv=reviews[item.id]||'';
+    const crCell=`<td class="cr-wrap" onclick="event.stopPropagation()">
+      <select class="cr-sel ${rvClass(rv)}" id="cr-${item.id}" onchange="setReview(${item.id},this.value,event)" onclick="event.stopPropagation()">
+        <option value="">&#8212; Review &#8212;</option>
+        <option value="approved" ${rv==='approved'?'selected':''}>&#10003; Approved</option>
+        <option value="alternative" ${rv==='alternative'?'selected':''}>&#9889; Alternative</option>
+        <option value="denied" ${rv==='denied'?'selected':''}>&#10005; Denied</option>
+      </select></td>`;
+    return `<tr class="rf${veOn?' ve-row-applied':''}" style="animation-delay:${Math.min(idx*.01,.2)}s" onclick="openLb(${idx})">
+      <td class="img-cell">${imgCell}</td>
+      <td class="tp num" style="color:var(--stone)">#${item.id}</td>
+      <td class="tn">${d.name}${db}${veTag}<small>${d.brand}</small></td>
+      ${areaCell}
+      <td class="tp num">${d.area==='35 - OTHER EXPENSES'?'N/A':(d.lt?d.lt+'wk':'—')}</td>
+      <td class="tp num ng">${fmt(d.iva)}</td>
+      <td class="tp"><div class="badge-stack"><span class="badge ${bClass}">${typeLabel[item.type]||item.type}</span>${hasVE?`<span class="badge ve-badge${veOn?' applied':''}">${veOn?'VE APPLIED':'VE AVAILABLE'}</span>`:''}</div></td>
+      ${crCell}
+    </tr>`;
+  }).join('');
+  document.getElementById('th-area').style.display=hideArea?'none':'';
+}
+
+function renderPrio(){
+  const grid=document.getElementById('view-prio');
+  const items=filtered.filter(i=>i.type==='P');
+  if(!items.length){grid.innerHTML='<div class="empty">No priority items in current filter</div>';return;}
+  grid.innerHTML=`<div class="prio-grid">${items.map(item=>{const d=getDisplay(item);return `
+    <div class="pc" onclick="openLb(filtered.indexOf(item))">
+      <div class="pc-img">${d.img?`<img src="${d.img}" alt="" loading="lazy">`:' <div class="pc-img-none">🪑</div>'}</div>
+      <div class="pc-body">
+        <div class="pc-area">${d.area}</div>
+        <div class="pc-name">${d.name}</div>
+        <div class="pc-brand">${d.brand}</div>
+        <div class="pc-foot">
+          <span class="pc-lead">⚠ ${d.area==='35 - OTHER EXPENSES'?'N/A':d.lt+'wk'} lead</span>
+          <span class="pc-price">${fmt(d.iva)}</span>
+        </div>
+      </div>
+    </div>`;}).join('')}</div>`;
+}
+
+function renderVE(){
+  const cont=document.getElementById('view-ve');
+  const veIds=Object.keys(VE_MAP).map(Number);
+  const veItems=veIds.map(id=>ITEMS.find(i=>i.id===id)).filter(Boolean);
+  if(!veItems.length){cont.innerHTML='<div class="empty">No Value Engineering alternatives available</div>';return;}
+  const nApplied=veItems.filter(i=>veApplied[i.id]).length;
+  const totalSavings=veItems.reduce((s,i)=>s+(i.iva-VE_MAP[i.id].iva),0);
+  const currentSavings=veItems.filter(i=>veApplied[i.id]).reduce((s,i)=>s+(i.iva-VE_MAP[i.id].iva),0);
+  cont.innerHTML=`
+    <div class="ve-view-hdr">
+      <span>Value Engineering · ${veItems.length} Alternatives Available</span>
+      <div class="ve-view-hdr-r">
+        <span>Applied: <span class="ve-view-hdr-stat">${nApplied} of ${veItems.length}</span></span>
+        <span>Savings: <span class="ve-view-hdr-stat savings">${fmt(currentSavings)} of ${fmt(totalSavings)}</span></span>
+      </div>
+    </div>
+    <div class="ve-grid">${veItems.map(item=>{
+      const v=VE_MAP[item.id];
+      const on=!!veApplied[item.id];
+      const saving=item.iva-v.iva;
+      const oImg=item.img?`<img class="ve-side-img" src="${item.img}" alt="" loading="lazy" onerror="this.outerHTML='<div class=\\'ve-side-img-none\\'>🪑</div>'">`:'<div class="ve-side-img-none">🪑</div>';
+      const vImg=v.img?`<img class="ve-side-img" src="${v.img}" alt="" loading="lazy" onerror="this.outerHTML='<div class=\\'ve-side-img-none\\'>🪑</div>'">`:'<div class="ve-side-img-none">🪑</div>';
+      const lbBtn=`<button class="ve-card-view" onclick="openLbFromVE(${item.id})">View Details</button>`;
+      return `
+      <div class="ve-card${on?' applied':''}">
+        <div class="ve-card-top">
+          <span class="ve-card-id">#${item.id}</span>
+          <span class="ve-card-area">${item.area}</span>
+          <span class="ve-card-status">${on?'⇄ VE Applied':'⇄ Available'}</span>
+        </div>
+        <div class="ve-card-body">
+          <div class="ve-side orig">
+            <span class="ve-side-lbl">Original</span>
+            ${oImg}
+            <div class="ve-side-name">${item.name}</div>
+            <div class="ve-side-brand">${item.brand}</div>
+            <div class="ve-side-price">${fmt(item.iva)}</div>
+          </div>
+          <div class="ve-arrow">⇄</div>
+          <div class="ve-side repl">
+            <span class="ve-side-lbl">VE Alternative</span>
+            ${vImg}
+            <div class="ve-side-name">${v.name}</div>
+            <div class="ve-side-brand">${v.brand}</div>
+            <div class="ve-side-price">${fmt(v.iva)}</div>
+          </div>
+        </div>
+        <div class="ve-card-foot">
+          <span class="ve-card-save">${on?'Saving':'Potential saving'}<b>${fmt(saving)}</b></span>
+          <div style="display:flex;gap:8px">
+            ${lbBtn}
+            <button class="ve-card-btn" onclick="toggleVE(${item.id})">${on?'↺ Revert':'⇄ Apply VE'}</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('')}</div>`;
+}
+
+function openLb(idx){lbItems=filtered;lbIdx=idx;showLb();}
+function openLbFromVE(itemId){
+  const veIds=Object.keys(VE_MAP).map(Number);
+  lbItems=veIds.map(id=>ITEMS.find(i=>i.id===id)).filter(Boolean);
+  lbIdx=lbItems.findIndex(i=>i.id===itemId);
+  if(lbIdx<0)lbIdx=0;
+  showLb();
+}
+function showLb(){
+  const origItem=lbItems[lbIdx];
+  if(!origItem)return;
+  const item=getDisplay(origItem);
+  const veOn=!!veApplied[origItem.id];
+  const veAvail=!!VE_MAP[origItem.id];
+  document.getElementById('lb').classList.add('open');
+  document.body.style.overflow='hidden';
+  document.getElementById('lb-id').textContent='Item #'+origItem.id+' · '+item.unit+' · Qty: '+item.qty+(veOn?' · VE APPLIED':'');
+  document.getElementById('lb-name').textContent=item.name;
+  document.getElementById('lb-brand').textContent=item.brand;
+  document.getElementById('lb-area').textContent=item.area;
+  document.getElementById('lb-img').innerHTML=item.img
+    ?`<img src="${item.img}" alt="${item.name}" onerror="this.parentElement.innerHTML='<div class=\'lb-img-none\'><span>🪑</span><br>No image</div>'">`
+    :`<div class="lb-img-none"><span>🪑</span><br>No image available</div>`;
+  const typeLabel={N:'SCOPE APPROVED',P:'PRIORITY',A:'ALLOWANCE'};
+  const typeClass={N:'ltN',P:'ltP',A:'ltA'};
+  let badges=`<span class="lb-type ${typeClass[origItem.type]||'ltN'}">${typeLabel[origItem.type]||origItem.type}</span>`;
+  if(item.discount)badges+=`<span class="lb-disc-tag">-${item.discount}% trade disc.</span>`;
+  if(veOn)badges+=`<span class="lb-disc-tag" style="background:rgba(45,110,78,.2);color:#6abf94">⇄ VE APPLIED</span>`;
+  document.getElementById('lb-badges').innerHTML=badges;
+  document.getElementById('lb-grid').innerHTML=`
+    <div class="lb-f"><label>Lead Time</label><span>${item.area==='35 - OTHER EXPENSES'?'N/A':(item.lt?item.lt+' weeks':'N/A')}</span></div>
+    <div class="lb-f"><label>Quantity</label><span>${item.qty} ${item.unit}</span></div>
+    <div class="lb-f"><label>Retail USD</label><span class="big">$${Number(item.retail).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</span></div>
+    <div class="lb-f"><label>Total w/IVA</label><span class="big">${fmt(item.iva)}</span></div>`;
+  document.getElementById('lb-bks').innerHTML=`
+    <div class="lb-bk"><label>Retail</label><span>$${Number(item.retail).toLocaleString('en-US',{minimumFractionDigits:2})}</span></div>
+    <div class="lb-bk"><label>Add. Costs</label><span>$${Number(item.add).toLocaleString('en-US',{minimumFractionDigits:2})}</span></div>
+    <div class="lb-bk"><label>Subtotal</label><span>$${Number(item.sub).toLocaleString('en-US',{minimumFractionDigits:2})}</span></div>`;
+  document.getElementById('lb-disc-box').innerHTML=item.discount
+    ?`<div class="lb-disc-box"><span class="lb-disc-box-l">Trade Discount Applied</span><span class="lb-disc-box-v">-${item.discount}% off retail</span></div>`:'';
+  // Value Engineering panel
+  const veBox=document.getElementById('lb-ve-box');
+  if(veAvail){
+    const v=VE_MAP[origItem.id];
+    const saving=origItem.iva-v.iva;
+    const altIsOrig=veOn?{n:origItem.name,b:origItem.brand,p:origItem.iva,img:origItem.img}:{n:v.name,b:v.brand,p:v.iva,img:v.img};
+    veBox.style.display='';
+    veBox.className='lb-ve'+(veOn?' applied':'');
+    veBox.innerHTML=`
+      <div class="lb-ve-hdr"><span>${veOn?'⇄ Value Engineering · Active':'⇄ Value Engineering · Alternative Available'}</span><span>${veOn?'Saving '+fmt(saving):'Save '+fmt(saving)}</span></div>
+      <div class="lb-ve-grid">
+        ${altIsOrig.img?`<img class="lb-ve-img" src="${altIsOrig.img}" onerror="this.outerHTML='<div class=\'lb-ve-img-none\'>🪑</div>'">`:'<div class="lb-ve-img-none">🪑</div>'}
+        <div class="lb-ve-info">
+          <div class="ven">${veOn?'Currently showing: '+altIsOrig.n:'Replace with: '+altIsOrig.n}</div>
+          <div class="veb">${altIsOrig.b}</div>
+          <div class="vep">
+            <span class="vep-now">${fmt(altIsOrig.p)}</span>
+            <span class="vep-was">${veOn?fmt(v.iva)+' (VE)':fmt(origItem.iva)+' orig.'}</span>
+            <span class="vep-save">${veOn?'orig: '+fmt(origItem.iva):'save '+fmt(saving)}</span>
+          </div>
+          <button class="lb-ve-btn" onclick="toggleVE(${origItem.id})">${veOn?'↺ Revert to Original':'⇄ Apply VE Replacement'}</button>
+        </div>
+      </div>`;
+  } else {
+    veBox.style.display='none';
+    veBox.innerHTML='';
+  }
+  document.getElementById('lb-comments').textContent=origItem.comments||'';
+  document.getElementById('lb-pos').textContent=(lbIdx+1)+' / '+lbItems.length;
+  const lbSel=document.getElementById('lb-cr-sel');
+  const rv=reviews[origItem.id]||'';
+  lbSel.value=rv;
+  lbSel.className=rvClass(rv);
+}
+function setReviewFromLb(val){
+  const item=lbItems[lbIdx];
+  if(!item)return;
+  setReview(item.id,val,null);
+  document.getElementById('lb-cr-sel').className=rvClass(val);
+}
+function closeLb(){document.getElementById('lb').classList.remove('open');document.body.style.overflow='';}
+function lbNav(dir){lbIdx=Math.max(0,Math.min(lbItems.length-1,lbIdx+dir));showLb();}
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('lb').classList.contains('open'))return;
+  if(e.key==='Escape')closeLb();
+  else if(e.key==='ArrowLeft')lbNav(-1);
+  else if(e.key==='ArrowRight')lbNav(1);
+});
+buildSidebar();
+selectArea('');
+recomputeTotals();
+updateRevBar();
+startCloudSync();
+</script>
+</body>
+</html>
